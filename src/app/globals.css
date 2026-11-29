@@ -10,7 +10,6 @@
   --mute: #5f6068;
   --faint: #8f9097;
   --line: #d9d6cd;
-  --plate: #efede8;
   --orange: #f67420;
   --orange-press: #e96710;
   --f-head: var(--font-head), system-ui, sans-serif;
@@ -87,19 +86,101 @@ html[data-3d] .view .poster { opacity: 0; animation: unhide 0s linear 5s forward
 .sec h2 { font-size: clamp(34px, 4.6vw, 66px); letter-spacing: -.04em }
 .head p { color: var(--mute); font-size: clamp(17px, 1.4vw, 20px); max-width: 26em; padding-bottom: 6px }
 
-/* one plate style for every still on the page */
-.plate { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 20px; background: var(--plate) }
-.plate img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .8, .2, 1) }
+/* how split payment works: three steps beside a phone that plays them (Split.tsx, SplitMotion.tsx).
+   .flow[data-s] lists what is on the phone: shop, tap1, sheet, split, tap2, home, paid, toast. data-n is 2 to 6. */
+/* With script, .ftrack is made taller than .flow and .flow sticks while the visitor scrolls through it: the scroll
+   position picks the screen. SplitMotion sets the height and the sticking point, and shrinks the phone if needed. */
+.ftrack { margin-top: clamp(32px, 4.4vw, 60px) }
+.ftrack[data-scroll] .flow { position: sticky }
+.flow { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 64px); align-items: center }
+.fsteps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 30em }
+.fsteps li { position: relative }
+.fstep { position: relative; display: block; width: 100%; padding: 18px 18px 18px 50px; border: 0; border-radius: 20px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background .35s, box-shadow .35s }
+.fstep[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 2px rgba(22, 24, 29, .05), 0 10px 30px -12px rgba(22, 24, 29, .12) }
+.fstep b { display: block; font: 600 clamp(20px, 1.8vw, 25px)/1.2 var(--f-head); letter-spacing: -.025em; color: var(--faint); transition: color .35s }
+.fstep[aria-pressed="true"] b, .fstep:hover b { color: var(--ink) }
+.fstep .ft { display: block; margin-top: 6px; color: var(--mute); font-size: 16.5px; line-height: 1.5; max-width: 24em }
+.fdot { position: absolute; z-index: 2; left: 20px; top: 27px; width: 12px; height: 12px; border-radius: 50%; background: #d6d3ca; transition: background .35s, transform .35s }
+.fstep[aria-pressed="true"] .fdot { background: var(--orange); transform: scale(1.2) }
+.fline { position: absolute; z-index: 1; left: 25px; top: 45px; bottom: -33px; width: 2px; border-radius: 2px; background: #e3e0d8; overflow: hidden; pointer-events: none }
+.fline i { display: block; height: 100%; background: var(--orange); transform: scaleY(0); transform-origin: top; transition: transform .6s cubic-bezier(.2, .7, .2, 1) }
+.flow[data-step="1"] li:first-child .fline i, .flow[data-step="2"] .fline i { transform: none }
 
-/* how split payment works: three steps, read left to right */
-.how { --gap: clamp(16px, 2.2vw, 32px); margin: clamp(32px, 4.4vw, 60px) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap) }
-.how .pic { position: relative }
-.how .next { position: absolute; z-index: 1; top: 50%; right: calc(var(--gap) / -2 - 19px); width: 38px; height: 38px; margin-top: -19px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); color: var(--orange); font: 600 18px/1 var(--f-head) }
-.how .mono { display: block; margin-top: 22px }
-.how h3 { font-size: clamp(21px, 2vw, 27px); letter-spacing: -.025em; margin: 6px 0 8px; transition: color .3s }
-.how p { color: var(--mute); font-size: 16.5px; max-width: 24em }
-.how li:hover .plate img { transform: scale(1.04) }
-.how li:hover h3 { color: var(--orange) }
+.fstage { display: grid; place-items: center; padding-block: 8px }
+.fphone { position: relative; width: 262px; height: 548px; padding: 7px; border-radius: 44px; background: #16181d; box-shadow: 0 40px 70px -30px rgba(22, 24, 29, .4), 0 10px 24px rgba(22, 24, 29, .1) }
+.fscreen { position: relative; width: 248px; height: 534px; border-radius: 37px; overflow: hidden; background: #f3f4f6; font-family: var(--f-head); color: var(--ink); line-height: 1.2 }
+.fscreen > *, .fs > *, .fs-sheet > *, .f-card > * { position: absolute; display: block }
+.f-island { left: 87px; top: 9px; width: 74px; height: 21px; border-radius: 12px; background: #16181d; z-index: 9 }
+.f-time { left: 24px; top: 11px; z-index: 9; font-weight: 600; font-size: 12px }
+.f-ln { height: 9px; border-radius: 5px; background: #e2e4e8 } .f-ln.dark { background: #d6d9df } .f-ln.light { background: #e8eaee }
+.f-btn { left: 14px; width: 220px; height: 46px; border-radius: 14px; background: var(--orange); color: #fff; font-weight: 600; font-size: 14px; display: grid !important; place-items: center; transition: transform .15s }
+.f-tap { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--orange); opacity: 0; pointer-events: none }
+@keyframes ftap { from { opacity: .9; transform: scale(.4) } to { opacity: 0; transform: scale(1.7) } }
+/* 1. shop */
+.fs { inset: 0; transition: opacity .45s ease, transform .55s cubic-bezier(.2, .7, .2, 1) }
+.fs-shop { opacity: 0; transform: translateX(-30px) }
+.flow[data-s~="shop"] .fs-shop { opacity: 1; transform: none }
+.f-back { left: 16px; top: 36px; font-weight: 500; font-size: 18px; color: var(--mute) }
+.f-title { left: 0; right: 0; top: 40px; text-align: center; font-weight: 600; font-size: 13px }
+.f-tile { left: 14px; top: 70px; width: 220px; height: 206px; border-radius: 18px; background: #fff; overflow: hidden }
+.f-tile img { width: 100%; height: 100%; object-fit: contain; padding: 6px }
+.f-buy { top: 470px }
+.f-tap1 { left: 102px; top: 471px }
+.flow[data-s~="tap1"] .f-buy, .flow[data-s~="tap2"] .f-ok { transform: scale(.97) }
+.flow[data-s~="tap1"] .f-tap1, .flow[data-s~="tap2"] .f-tap2 { animation: ftap .55s ease-out }
+/* 2. the split sheet */
+.fs-dim { inset: 0; background: rgba(22, 24, 29, .34); opacity: 0; transition: opacity .4s }
+.flow[data-s~="sheet"] .fs-dim { opacity: 1 }
+.fs-sheet { left: 0; right: 0; bottom: 0; height: 300px; border-radius: 24px 24px 0 0; background: #fff; transform: translateY(105%); transition: transform .5s cubic-bezier(.2, .8, .2, 1) }
+.flow[data-s~="sheet"] .fs-sheet { transform: none }
+.f-grab { left: 106px; top: 8px; width: 36px; height: 4px; border-radius: 2px; background: #d9dce2 }
+.f-h { left: 18px; top: 26px; font-weight: 600; font-size: 15px }
+.fbar, .fticks { left: 18px; width: 212px; display: flex !important }
+.fbar { top: 96px; height: 14px; gap: 0; border-radius: 99px; overflow: hidden; transition: gap .6s cubic-bezier(.2, .7, .2, 1) }
+.fbar i { flex: 1; display: block; background: #2a2c33; transition: border-radius .6s }
+.fticks { top: 120px; height: 6px; gap: 6px; opacity: 0; transition: opacity .5s .15s }
+.fticks i { flex: 1; display: grid; place-items: center } .fticks i::after { content: ""; width: 60%; height: 6px; border-radius: 3px; background: #e8eaee }
+.flow[data-s~="split"] .fbar { gap: 6px } .flow[data-s~="split"] .fbar i { border-radius: 99px } .flow[data-s~="split"] .fticks { opacity: 1 }
+.f-chip { left: 18px; top: 150px; padding: 3px 10px; border-radius: 99px; background: #f3f1ec; color: var(--mute); font: 500 12px var(--f-body) }
+.f-ok { top: 228px }
+.f-tap2 { left: 102px; top: 229px }
+/* 3. home, first part paid */
+.fs-home { opacity: 0; transform: translateX(40px); background: #f3f4f6 }
+.flow[data-s~="home"] .fs-home { opacity: 1; transform: none }
+.f-grad { left: 0; right: 0; top: 0; height: 230px; background: linear-gradient(#f67420, #f8a066 58%, #f3f4f6) }
+.f-avatar { left: 16px; top: 44px; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, .55) }
+.f-hello { left: 54px; top: 44px; font: 400 10.5px var(--f-body); color: rgba(255, 255, 255, .92) }
+.f-name { left: 54px; top: 58px; font-weight: 600; font-size: 12.5px; color: #fff }
+.f-tabs { left: 14px; top: 92px; display: flex !important; align-items: center; gap: 11px; font-weight: 600; font-size: 11px; color: #fff }
+.f-tabs .on { height: 30px; padding: 0 12px; border-radius: 10px; background: #fff; color: var(--ink); display: grid; place-items: center; font-size: 11.5px }
+.f-card { left: 14px; width: 220px; border-radius: 16px; background: #fff }
+.f-limit { top: 136px; height: 74px }
+.f-used { left: 14px; top: 54px; width: 192px; height: 6px; border-radius: 3px; background: #eceef1; overflow: hidden }
+.f-used::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 38%; border-radius: 3px; background: var(--orange) }
+.f-sub { left: 16px; top: 224px; font-weight: 600; font-size: 12.5px }
+.f-buyc { top: 248px; height: 150px }
+.f-next { top: 408px; height: 56px } .f-next .f-thumb { background: #eceef1 }
+.f-thumb { left: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; background: #fde9db; overflow: hidden }
+.f-thumb img { position: absolute; left: -16px; top: -8px; width: 72px; height: 54px; max-width: none }
+.f-shop { left: 62px; top: 16px; font: 400 10px var(--f-body); color: var(--mute) }
+.f-rule { left: 14px; top: 66px; width: 192px; height: 1px; background: #eceef1 }
+.fpay { left: 14px; top: 124px; width: 192px; height: 8px; display: flex !important; gap: 5px }
+.fpay i { flex: 1; position: relative; display: block; border-radius: 99px; background: #e4e6ea; overflow: hidden }
+.fpay b { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 99px; background: var(--orange); transition: width .6s cubic-bezier(.2, .7, .2, 1) }
+.flow[data-s~="paid"] .fpay i:first-child b { width: 100% }
+.flow:not([data-s~="paid"]) .fpay b { transition: none }
+.f-nav { left: 0; right: 0; bottom: 0; height: 60px; padding-bottom: 10px; background: #fff; display: flex !important; justify-content: space-around; align-items: center }
+.f-nav span { display: grid; justify-items: center; gap: 4px; font: 500 9px var(--f-body); color: #b3b7bf }
+.f-nav i { width: 18px; height: 18px; border-radius: 6px; background: #d9dce2 }
+.f-nav .on { color: var(--orange) } .f-nav .on i { background: var(--orange) }
+.fs-toast { left: 14px; top: 40px; z-index: 8; width: 220px; height: 42px; padding: 0 12px; border-radius: 14px; background: #fff; box-shadow: 0 8px 24px rgba(22, 24, 29, .14); display: flex !important; align-items: center; gap: 10px; font-weight: 600; font-size: 12px; opacity: 0; transform: translateY(-80px); transition: opacity .4s, transform .5s cubic-bezier(.2, .8, .2, 1) }
+.flow[data-s~="toast"] .fs-toast { opacity: 1; transform: none }
+.f-ok-dot { width: 22px; height: 22px; flex: none; border-radius: 50%; background: var(--orange); display: grid; place-items: center }
+.f-ok-dot svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round }
+/* show 2 to 6 parts */
+.flow[data-n="2"] :is(.fbar, .fticks, .fpay) > :nth-child(n+3), .flow[data-n="3"] :is(.fbar, .fticks, .fpay) > :nth-child(n+4),
+.flow[data-n="4"] :is(.fbar, .fticks, .fpay) > :nth-child(n+5), .flow[data-n="5"] :is(.fbar, .fticks, .fpay) > :nth-child(n+6) { display: none }
+@media (min-width: 1180px) { .fphone { zoom: 1.12 } }
 
 /* features: trust first, then what is in the app, each part on its own white panel */
 .facts { margin: clamp(26px, 3.2vw, 40px) 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 14px 0; color: var(--mute); font-size: 15.5px }
@@ -230,7 +311,18 @@ footer .legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid #2b2d
   .hero-in { grid-template-columns: 1fr; min-height: 0; gap: 4px; padding-top: 92px }
   .view { max-width: 520px; width: 100%; margin-inline: auto }
   .head { grid-template-columns: 1fr }
-  .how { grid-template-columns: 1fr; gap: 40px } .how .next { display: none }
+  .flow { grid-template-columns: 1fr; gap: 28px } .fstage { order: -1 } .fsteps { max-width: none }
+  .fstep { padding: 14px 16px 14px 46px } .fdot { left: 18px; top: 21px } .fline { left: 23px; top: 39px; bottom: -27px }
+  .fstep:not([aria-pressed="true"]) .ft { display: none }
+  /* stuck on a phone: only the current step shows, under a three-part bar that fills as the visitor scrolls */
+  .ftrack[data-scroll] .fsteps li:has(> .fstep[aria-pressed="false"]) { display: none }
+  .ftrack[data-scroll] .fsteps::before { content: ""; display: block; width: 72px; height: 5px; margin: 0 0 10px 18px; border-radius: 3px;
+    background: linear-gradient(90deg, var(--orange) 0 22px, transparent 22px 25px, var(--b2, #d6d3ca) 25px 47px, transparent 47px 50px, var(--b3, #d6d3ca) 50px 72px) }
+  .ftrack[data-scroll] .flow[data-step="1"] .fsteps::before { --b2: var(--orange) }
+  .ftrack[data-scroll] .flow[data-step="2"] .fsteps::before { --b2: var(--orange); --b3: var(--orange) }
+  .ftrack[data-scroll] .fdot, .ftrack[data-scroll] .fline { display: none }
+  .ftrack[data-scroll] .fstep { padding: 14px 18px; min-height: 96px }
+  .ftrack[data-scroll] .flow { gap: 12px } .ftrack[data-scroll] .fstage { padding-block: 0 }
   .pillars { grid-template-columns: 1fr }
   .pillar.wide, .pillar.flip { grid-template-columns: 1fr } .pillar.flip > .say { order: 0 }
   .pots { height: auto; display: grid; gap: 12px; padding: 14px } .pot { position: static; width: auto }
@@ -243,4 +335,5 @@ footer .legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid #2b2d
   .bigqr, .d-only { display: none } .m-only { display: inline }
   .act .btn { flex: 1; text-align: center }
 }
+@media (max-width: 370px) { .fphone { zoom: .9 } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *, *::before, *::after { transition: none !important; animation: none !important } }

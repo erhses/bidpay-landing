@@ -71,12 +71,30 @@ export const split = {
   name: 'Хуваан төлөх',
   title: ['Гурван алхамаар', 'хуваан төл.'],
   lede: 'Бүгд BiD Pay апп дотор.',
-  /** No amounts or number of payments here: the stills show the idea, the app shows the offer. */
+  /** No amounts or number of payments here: the phone shows the idea, the app shows the offer. */
   steps: [
-    { label: 'Алхам 1', title: 'Худалдан авалтаа сонго', text: 'BiD shop эсвэл хамтрагч дэлгүүрээс хүссэн зүйлээ сонго.', image: '/img/s-choose.webp', alt: 'Дэлгүүрийн цүнх' },
-    { label: 'Алхам 2', title: 'Хуваан төлөхийг сонго', text: 'Төлбөр хэсгүүдэд хуваагдаж, хуваарь тэр дороо гарна.', image: '/img/s-split.webp', alt: 'Хэсгүүдэд хуваагдсан төлбөр' },
-    { label: 'Алхам 3', title: 'Хэсэг бүрийг цагт нь төл', text: 'Төлөх өдөр, үлдсэн төлөлтөө аппаасаа хараад төл.', image: '/img/s-pay.webp', alt: 'Эхний хэсэг нь төлөгдсөн, үлдсэн нь хүлээгдэж буй төлбөр' },
+    { title: 'Худалдан авалтаа сонго', text: 'BiD shop эсвэл хамтрагч дэлгүүрээс хүссэн зүйлээ сонго.' },
+    { title: 'Хуваан төлөхийг сонго', text: 'Төлбөр хэсгүүдэд хуваагдаж, хуваарь тэр дороо гарна.' },
+    { title: 'Хэсэг бүрийг цагт нь төл', text: 'Төлөх өдөр, үлдсэн төлөлтөө аппаасаа хараад төл.' },
   ],
+  /**
+   * The phone beside the steps plays the same three steps in the app's own look. Grey lines stand in for every name
+   * and figure, so nothing on it reads as an offer; the number of parts changes from one pass to the next (2 to 6).
+   */
+  app: {
+    alt: 'BiD Pay апп: BiD shop-оос бараа сонгож, хуваан төлөхийг сонгоход төлбөр хэсгүүдэд хуваагдаж, эхний хэсэг нь төлөгдөнө.',
+    product: '/img/s-choose.webp',
+    shop: 'BiD shop',
+    split: 'Хуваан төлөх',
+    example: 'Жишээ',
+    confirm: 'Баталгаажуулах',
+    hello: 'Өдрийн мэнд',
+    name: 'Эрхэм харилцагч',
+    tabs: ['Хуваан төлөх', 'Зээл', 'Хуримтлал'],
+    purchases: 'Миний худалдан авалт',
+    paid: 'Төлөлт амжилттай',
+    nav: ['Нүүр', 'Хэтэвч', 'Үйлчилгээ', 'BiD shop'],
+  },
 };
 
 /**

@@ -114,7 +114,7 @@ The copy uses the real prerendered markup and stylesheet, and the real 3D module
   light. All of it is defined once in `src/three/kit.js`: the palette, the `clay()` material, the light, and every
   model (phone, price slab, bag, payment pieces, cards, coins, tier medals). New objects belong there too.
 - `src/three/bp3d.js` is the live hero scene; `src/three/stills.js` poses the still images. Both build from the kit.
-- The stills (`public/img/s-*.webp` for the payment steps, and `hero-poster.webp`)
+- The stills (`hero-poster.webp`, and `s-choose.webp`, the bag shown as the product in section 2's phone)
   are rendered, never drawn by hand. After changing a model, render them all again:
 
   ```bash
@@ -124,6 +124,16 @@ The copy uses the real prerendered markup and stylesheet, and the real 3D module
   This needs Playwright with Chromium on `NODE_PATH` (`npm i playwright@1.48.2` anywhere, then
   `npx playwright install chromium`). Every still is framed by its own outline at the same camera angle, on a
   transparent background; the page puts each on the same plate.
+- Section 2 (`Split.tsx`) shows the three steps beside a phone that plays them in the app's own look: the
+  product in BiD shop, the split sheet, then the home screen with the first part paid and a "Төлөлт амжилттай"
+  toast. The phone is plain HTML and CSS; grey lines stand in for every name and figure, and the number of parts
+  changes each time the flow starts over (2 to 6). Scrolling drives it: `SplitMotion.tsx` makes `.ftrack` taller
+  than the flow, the flow sticks, and how far the visitor has scrolled through picks the screen (it sets `data-s`
+  on `.flow`; the words it can hold are listed in `globals.css`). It shrinks the phone a little on short screens;
+  on phones only the current step shows, under a three-part bar. Where the flow cannot fit on screen (a phone held
+  sideways) it plays by itself instead, pausing under the mouse. The steps are buttons that scroll, or jump, to
+  their screen. Without script the first screen shows and nothing sticks; with reduced motion nothing sticks or
+  plays, but the buttons still switch screens. The `s-split` and `s-pay` stills are no longer on the page.
 - Section 3 (`Features.tsx`) no longer uses 3D stills: it shows the real service wordmarks (`public/img/bid/`) and
   the app's own tier badge artwork (`public/img/tiers/`, shown by `TierBadge.tsx`). Its motion lives in
   `FeatureMotion.tsx` and `TierSpot.tsx`: the service stack turns over every few seconds while on screen (pausing
