@@ -156,10 +156,13 @@ These are placeholders or unconfirmed and need a decision from the BiD Pay team:
   (`hero.cycles` in `site.ts`), which is the team's working range, not yet confirmed. Also unconfirmed: whether
   payments are equal, and anything about fees or interest (the page says nothing on either).
 - **Amounts.** The figures in the hero are examples. The rest of the page shows none.
-- **Services.** Section 3 shows BiD credit, debit and point with their real wordmarks (originals in
+- **Services.** Section 3 shows BiD credit, debit, point and Corporate credit with their wordmarks (in
   `research/assets/`), drawn as a stack of cards. They are not cards: BiD offers no card service, so the copy never
-  says карт and the cards carry no chip or contactless mark. Барьцаат credit was taken off the page. Their colours
-  are bright orange, ink and a cool slate; the one-line descriptions are placeholders; confirm them.
+  says карт and the cards carry no chip or contactless mark. Credit, debit and point are BiD's real wordmarks.
+  Corporate credit's was made here: BiD's real logo cut from the credit wordmark, with "Corporate credit" set in
+  Questrial, the closest match to the wordmark lettering. Replace it with the official file if BiD has one.
+  Барьцаат credit was taken off the page. Colours: bright orange, ink, a cool slate and a deep navy; the one-line
+  descriptions are placeholders; confirm them.
 - **Tier screenshot.** Section 3 uses the app's own tier badges (`public/img/tiers/`, originals in
   `research/assets/`). The Хэрэглэгчийн түвшин screenshot in the Апп дотор section still shows tier thresholds and
   point percentages, which PRODUCT.md keeps off the page.

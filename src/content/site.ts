@@ -113,7 +113,6 @@ export const features = {
   facts: [
     { big: '2004', small: 'онд байгуулагдсан' },
     { big: '2005', small: 'оноос тусгай зөвшөөрөлтэй ББСБ' },
-    { big: '3', small: 'BiD-ийн үйлчилгээ нэг апп дээр' },
   ],
   /**
    * BiD's services, drawn as a stack of cards the way the app shows them. They are not cards: BiD offers no card
@@ -122,13 +121,14 @@ export const features = {
    */
   services: {
     title: 'BiD-ийн үйлчилгээ',
-    text: 'Credit, debit, point. Бүгд нэг апп дээр.',
-    /** Colours: bright orange, ink and a cool slate (see globals.css). The one-line descriptions are
+    text: 'Credit, debit, point, corporate credit. Бүгд нэг апп дээр.',
+    /** Colours: bright orange, ink, a cool slate and a deep navy (see globals.css). The one-line descriptions are
      *  placeholders. */
     tiles: [
       { id: 'debit', name: 'BiD debit', line: 'Өдөр тутмын төлбөр', tone: 'orange' },
       { id: 'credit', name: 'BiD credit', line: 'Зээлийн эрх', tone: 'dark' },
       { id: 'point', name: 'BiD point', line: 'Оноо цуглуулах', tone: 'slate' },
+      { id: 'corporate', name: 'BiD Corporate credit', line: 'Байгууллагын зээл', tone: 'navy' },
     ],
   },
   /**
