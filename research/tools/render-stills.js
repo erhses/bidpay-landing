@@ -1,6 +1,7 @@
 // Renders every still image from the 3D kit into public/img, as WebP with transparency.
 // Needs Playwright with Chromium (npm i playwright@1.48.2 somewhere on NODE_PATH). Run from the project root:
 //   NODE_PATH=/path/to/node_modules node research/tools/render-stills.js
+// To render only some stills (and not the hero poster), name them: ... render-stills.js choose
 const { chromium } = require('playwright');
 const fs = require('fs');
 const http = require('http');
@@ -44,7 +45,10 @@ function heroCycles() {
     console.log(file, Math.round(fs.statSync(path.join(OUT, file)).size / 1024) + ' KB');
   };
   try {
+    const only = process.argv.slice(2);
+    for (const name of only) if (!STILLS[name]) throw new Error(`no still called ${name}; known: ${Object.keys(STILLS).join(', ')}`);
     for (const [name, file] of Object.entries(STILLS)) {
+      if (only.length && !only.includes(name)) continue;
       const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
       page.on('pageerror', e => console.log(name, 'error:', e.message));
       await page.goto(`${base}stills.html?name=${name}`);
@@ -53,6 +57,7 @@ function heroCycles() {
       if (done !== 'ok') throw new Error(`${name}: ${done}`);
       await save(page, file); await page.close();
     }
+    if (only.length) return;
     const page = await browser.newPage({ viewport: { width: 900, height: 918 } });
     await page.goto(`${base}poster.html?cycles=${encodeURIComponent(JSON.stringify(heroCycles()))}`);
     await page.waitForFunction(() => window.done, null, { timeout: 30000 });

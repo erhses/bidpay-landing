@@ -112,10 +112,12 @@ The copy uses the real prerendered markup and stylesheet, and the real 3D module
 - **One material.** Every object on the page is the same soft clay in two tones, charcoal and brand orange, with
   white only for small details; the tier medals add bronze, silver and gold in the same clay. One studio
   light. All of it is defined once in `src/three/kit.js`: the palette, the `clay()` material, the light, and every
-  model (phone, price slab, bag, payment pieces, cards, coins, tier medals). New objects belong there too.
+  model (phone, price slab, headphones, payment pieces, cards, coins, tier medals). New objects belong there too.
 - `src/three/bp3d.js` is the live hero scene; `src/three/stills.js` poses the still images. Both build from the kit.
-- The stills (`hero-poster.webp`, and `s-choose.webp`, the bag shown as the product in section 2's phone)
-  are rendered, never drawn by hand. After changing a model, render them all again:
+- The stills (`hero-poster.webp`, and `s-choose.webp`, the Beats-style headphones with the BiD mark on the cup, shown as the product in section 2's phone; the
+  mark is cut from `public/img/icon.webp` when it renders)
+  are rendered, never drawn by hand. After changing a model, render them all again (or name the ones to render,
+  e.g. `render-stills.js choose`, which skips the hero poster):
 
   ```bash
   NODE_PATH=/path/to/node_modules node research/tools/render-stills.js
@@ -154,10 +156,10 @@ These are placeholders or unconfirmed and need a decision from the BiD Pay team:
   (`hero.cycles` in `site.ts`), which is the team's working range, not yet confirmed. Also unconfirmed: whether
   payments are equal, and anything about fees or interest (the page says nothing on either).
 - **Amounts.** The figures in the hero are examples. The rest of the page shows none.
-- **Services.** Section 3 shows BiD credit, debit, point and Барьцаат credit with their real wordmarks (originals in
+- **Services.** Section 3 shows BiD credit, debit and point with their real wordmarks (originals in
   `research/assets/`), drawn as a stack of cards. They are not cards: BiD offers no card service, so the copy never
-  says карт and the cards carry no chip or contactless mark. Their colours are bright orange, ink, a cool slate and
-  a deep navy (orange's opposite); the one-line descriptions are placeholders; confirm them.
+  says карт and the cards carry no chip or contactless mark. Барьцаат credit was taken off the page. Their colours
+  are bright orange, ink and a cool slate; the one-line descriptions are placeholders; confirm them.
 - **Tier screenshot.** Section 3 uses the app's own tier badges (`public/img/tiers/`, originals in
   `research/assets/`). The Хэрэглэгчийн түвшин screenshot in the Апп дотор section still shows tier thresholds and
   point percentages, which PRODUCT.md keeps off the page.

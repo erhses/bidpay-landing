@@ -2,12 +2,12 @@
    site: research/tools renders these once and saves them to public/img (see README, "3D notes").
    Every still uses the same camera direction and light, and is framed by its own outline so it fills the same
    share of the plate whatever its shape. */
-import { T, bag, cards, coins, medals, pieces, setFont, setup, shadow } from './kit.js';
+import { T, cards, coins, headphones, medals, pieces, setFont, setup, shadow } from './kit.js';
 
-/* name -> [build, turn about y] */
+/* name -> [build, turn about y, share of the frame to fill (default .74)] */
 const SUBJECTS = {
   /* the payment section, step by step */
-  choose: [() => bag(), -.5],
+  choose: [opt => headphones(opt), -.95, .9],
   split: [() => pieces(3, 0, { tilt: true }), -.38],
   pay: [() => pieces(3, 1), -.38],
   /* the features */
@@ -26,7 +26,7 @@ export function still(canvas, name, opt) {
   const box = new T.Box3().setFromObject(obj), sphere = box.getBoundingSphere(new T.Sphere()), size = box.getSize(new T.Vector3());
   const floor = shadow(Math.max(size.x, size.z) * 1.35, Math.max(size.x, size.z) * .7, .22); floor.position.set(sphere.center.x, box.min.y + .002, sphere.center.z + .1); scene.add(floor);
   const r = canvas.getBoundingClientRect(); renderer.setPixelRatio(1); renderer.setSize(r.width, r.height, false);
-  const dir = new T.Vector3(0, .34, 1).normalize(), fill = opt.fill || .74, corners = [], p = new T.Vector3();
+  const dir = new T.Vector3(0, .34, 1).normalize(), fill = opt.fill || subject[2] || .74, corners = [], p = new T.Vector3();
   for (let i = 0; i < 8; i++) corners.push(new T.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z));
   camera.aspect = r.width / r.height; camera.fov = 30;
   /* place the camera, measure how much of the frame the object's box covers, and move in or out until it covers `fill` */

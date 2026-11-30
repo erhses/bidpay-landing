@@ -29,10 +29,15 @@ export const meta = {
   description: 'Хүссэн зүйлээ өнөөдөр аваад, төлбөрөө хэсэгчлэн төлөх апп. Хуваан төлөлт, хэтэвч, хуримтлал нэг дор.',
 };
 
+/**
+ * The bar at the top, for existing BiD app customers. A hint only (PRODUCT.md): something new waits for them in
+ * BiD Pay; no tier, offer or condition is named. The link goes to the download section. Where the older BiD app
+ * stands is answered in the FAQ.
+ */
 export const notice = {
-  before: 'BiD апп хайж байна уу? Зээлийн үйлчилгээ ',
-  link: 'bid.mn',
-  after: ' дээр хэвээрээ.',
+  text: 'BiD аппын харилцагч уу? BiD Pay-д танд зориулсан шинэ зүйл бий.',
+  link: 'Татаж аваад хараарай',
+  href: '#tatah',
 };
 
 export const nav = [
@@ -108,7 +113,7 @@ export const features = {
   facts: [
     { big: '2004', small: 'онд байгуулагдсан' },
     { big: '2005', small: 'оноос тусгай зөвшөөрөлтэй ББСБ' },
-    { big: '4', small: 'BiD-ийн үйлчилгээ нэг апп дээр' },
+    { big: '3', small: 'BiD-ийн үйлчилгээ нэг апп дээр' },
   ],
   /**
    * BiD's services, drawn as a stack of cards the way the app shows them. They are not cards: BiD offers no card
@@ -117,14 +122,13 @@ export const features = {
    */
   services: {
     title: 'BiD-ийн үйлчилгээ',
-    text: 'Credit, debit, point, барьцаат credit. Бүгд нэг апп дээр.',
-    /** Colours: bright orange, ink, cool slate and a deep navy (see globals.css). The one-line descriptions are
+    text: 'Credit, debit, point. Бүгд нэг апп дээр.',
+    /** Colours: bright orange, ink and a cool slate (see globals.css). The one-line descriptions are
      *  placeholders. */
     tiles: [
       { id: 'debit', name: 'BiD debit', line: 'Өдөр тутмын төлбөр', tone: 'orange' },
       { id: 'credit', name: 'BiD credit', line: 'Зээлийн эрх', tone: 'dark' },
       { id: 'point', name: 'BiD point', line: 'Оноо цуглуулах', tone: 'slate' },
-      { id: 'secured', name: 'BiD Барьцаат credit', line: 'Барьцаат зээл', tone: 'navy' },
     ],
   },
   /**

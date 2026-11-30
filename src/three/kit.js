@@ -175,12 +175,39 @@ export function slab(opt) {
 
 /* ---------- still-life objects. Each sits on y = 0 and faces the camera; the caller turns it. ---------- */
 
-/* a shopping bag: orange, with charcoal handles */
-export function bag() {
-  const g = new T.Group();
-  g.add(mesh(rbox(1.5, 1.7, .64, .07, .045), clay(ORANGE), 0, .85, 0));
-  g.add(mesh(rbox(1.52, .12, .66, .04, .03), clay(ORANGE), 0, 1.64, 0));
-  [-.2, .2].forEach(z => g.add(mesh(new T.TorusGeometry(.34, .05, 18, 56, Math.PI), clay(DARK), 0, 1.7, z)));
+/* the BiD mark from the app icon (white swirl on orange), as a white shape on a transparent ground for printing */
+function markTex(img) {
+  return canvasTex(256, 256, (c, w, h) => {
+    c.drawImage(img, 0, 0, w, h);
+    const d = c.getImageData(0, 0, w, h), p = d.data;
+    for (let i = 0; i < p.length; i += 4) { const a = clamp((p[i + 2] - 60) / 150) * p[i + 3]; p[i] = p[i + 1] = p[i + 2] = 255; p[i + 3] = a; }
+    c.putImageData(d, 0, 0);
+  });
+}
+
+/* over-ear headphones in the Beats manner, standing on their cups: tall oval cups and a wide one-piece band in orange,
+   charcoal cushions and band padding, and a round badge on each cup carrying the BiD mark where Beats puts its "b".
+   `opt.logo` is the loaded app icon; without it the badges are left off. */
+export function headphones(opt) {
+  opt = opt || {};
+  const g = new T.Group(), R = .74, cupY = .42, oval = 1.24, cr = .33, ct = .24;
+  /* band and padding share one frame, a little taller than wide */
+  const band = new T.Group(); band.position.y = cupY + .2; band.scale.y = 1.14; g.add(band);
+  const hoop = mesh(new T.TorusGeometry(R, .062, 20, 96, Math.PI), clay(ORANGE)); hoop.scale.z = 2.1; band.add(hoop);
+  const pr = R - .055, pt = .06, from = Math.PI * .24, arc = Math.PI * .52;
+  const pad = new T.Group(); pad.scale.z = 1.8; band.add(pad);
+  const pm = mesh(new T.TorusGeometry(pr, pt, 18, 56, arc), clay(DARK)); pm.rotation.z = from; pad.add(pm);
+  [from, from + arc].forEach(a => pad.add(mesh(new T.SphereGeometry(pt, 18, 12), clay(DARK), Math.cos(a) * pr, Math.sin(a) * pr, 0)));
+  const tex = opt.logo ? markTex(opt.logo) : null;
+  [-1, 1].forEach(s => {
+    /* the disc's axis turns to x; its local x then runs up, so scaling it makes the cup a tall oval */
+    const cup = mesh(disc(cr, ct, .11), clay(ORANGE), s * R, cupY, 0); cup.rotation.z = Math.PI / 2; cup.scale.x = oval; g.add(cup);
+    const cushion = mesh(disc(cr - .03, .15, .065), clay(DARK), s * (R - ct / 2 - .06), cupY, 0); cushion.rotation.z = Math.PI / 2; cushion.scale.x = oval; g.add(cushion);
+    if (!tex) return;
+    const badge = new T.Group(); badge.position.set(s * (R + ct / 2 + .003), cupY, 0); badge.rotation.y = s * Math.PI / 2; g.add(badge);
+    badge.add(printed(.29, .29, .145, tex));
+    badge.add(mesh(new T.RingGeometry(.175, .198, 72), ink(null), 0, 0, .001));
+  });
   return g;
 }
 
