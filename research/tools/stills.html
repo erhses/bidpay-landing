@@ -9,9 +9,9 @@
 <script type="module">
   import { still } from './stills.js';
   const name = new URLSearchParams(location.search).get('name');
-  await document.fonts.load('600 40px Geologica', 'BiD 0123456789 •');
+  await document.fonts.load('600 40px Geologica', 'BID 0123456789 •');
   await document.fonts.load('500 40px Geologica', '••••  4173');
-  /* the app icon, for the BiD mark printed on the headphones */
+  /* the app icon, for the BID mark printed on the headphones */
   const logo = new Image(); logo.src = 'img/icon.webp'; await logo.decode();
   try { still(document.getElementById('c'), name, { font: 'Geologica', logo }); window.done = 'ok'; } catch (e) { window.done = 'error: ' + e.message; }
 </script>

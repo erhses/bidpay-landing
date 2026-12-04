@@ -1,6 +1,6 @@
 import { notice } from '@/content/site';
 
-/** Thin bar at the top that tells existing BiD app customers something new waits for them in BiD Pay. */
+/** Thin bar at the top that tells existing BID app customers something new waits for them in BID Pay. */
 export default function Notice() {
   return (
     <div className="strip">

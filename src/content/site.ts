@@ -25,17 +25,17 @@ export const appStoreId = '6745394883';
 export const qrTarget: string = links.appStore;
 
 export const meta = {
-  title: 'BiD Pay | Одоо ав. Хуваан төл.',
+  title: 'BID Pay | Одоо ав. Хуваан төл.',
   description: 'Хүссэн зүйлээ өнөөдөр аваад, төлбөрөө хэсэгчлэн төлөх апп. Хуваан төлөлт, хэтэвч, хуримтлал нэг дор.',
 };
 
 /**
- * The bar at the top, for existing BiD app customers. A hint only (PRODUCT.md): something new waits for them in
- * BiD Pay; no tier, offer or condition is named. The link goes to the download section. Where the older BiD app
+ * The bar at the top, for existing BID app customers. A hint only (PRODUCT.md): something new waits for them in
+ * BID Pay; no tier, offer or condition is named. The link goes to the download section. Where the older BID app
  * stands is answered in the FAQ.
  */
 export const notice = {
-  text: 'BiD аппын харилцагч уу? BiD Pay-д танд зориулсан шинэ зүйл бий.',
+  text: 'BID аппын харилцагч уу? BID Pay-д танд зориулсан шинэ зүйл бий.',
   link: 'Татаж аваад хараарай',
   href: '#tatah',
 };
@@ -57,7 +57,7 @@ export const hero = {
   lede: 'Хүссэн зүйлээ өнөөдөр аваад, төлбөрөө хэсэгчлэн төл.',
   trust: '2005 оноос тусгай зөвшөөрөлтэй ББСБ',
   /** What the 3D scene shows, for screen readers. */
-  sceneLabel: 'Худалдан авалтын дүн хэд хэдэн төлөлт болж хуваагдана. Ард нь BiD Pay апптай утас.',
+  sceneLabel: 'Худалдан авалтын дүн хэд хэдэн төлөлт болж хуваагдана. Ард нь BID Pay апптай утас.',
   /**
    * What the scene shows in turn: [example purchase amount, number of payments]. Each amount divides evenly.
    * The page never states one number of payments; the team's working range is 2 to 6, not yet confirmed.
@@ -75,10 +75,10 @@ export const hero = {
 export const split = {
   name: 'Хуваан төлөх',
   title: ['Гурван алхамаар', 'хуваан төл.'],
-  lede: 'Бүгд BiD Pay апп дотор.',
+  lede: 'Бүгд BID Pay апп дотор.',
   /** No amounts or number of payments here: the phone shows the idea, the app shows the offer. */
   steps: [
-    { title: 'Худалдан авалтаа сонго', text: 'BiD shop эсвэл хамтрагч дэлгүүрээс хүссэн зүйлээ сонго.' },
+    { title: 'Худалдан авалтаа сонго', text: 'BID shop эсвэл хамтрагч дэлгүүрээс хүссэн зүйлээ сонго.' },
     { title: 'Хуваан төлөхийг сонго', text: 'Төлбөр хэсгүүдэд хуваагдаж, хуваарь тэр дороо гарна.' },
     { title: 'Хэсэг бүрийг цагт нь төл', text: 'Төлөх өдөр, үлдсэн төлөлтөө аппаасаа хараад төл.' },
   ],
@@ -87,9 +87,9 @@ export const split = {
    * and figure, so nothing on it reads as an offer; the number of parts changes from one pass to the next (2 to 6).
    */
   app: {
-    alt: 'BiD Pay апп: BiD shop-оос бараа сонгож, хуваан төлөхийг сонгоход төлбөр хэсгүүдэд хуваагдаж, эхний хэсэг нь төлөгдөнө.',
+    alt: 'BID Pay апп: BID shop-оос бараа сонгож, хуваан төлөхийг сонгоход төлбөр хэсгүүдэд хуваагдаж, эхний хэсэг нь төлөгдөнө.',
     product: '/img/s-choose.webp',
-    shop: 'BiD shop',
+    shop: 'BID shop',
     split: 'Хуваан төлөх',
     example: 'Жишээ',
     confirm: 'Баталгаажуулах',
@@ -98,7 +98,7 @@ export const split = {
     tabs: ['Хуваан төлөх', 'Зээл', 'Хуримтлал'],
     purchases: 'Миний худалдан авалт',
     paid: 'Төлөлт амжилттай',
-    nav: ['Нүүр', 'Хэтэвч', 'Үйлчилгээ', 'BiD shop'],
+    nav: ['Нүүр', 'Хэтэвч', 'Үйлчилгээ', 'BID shop'],
   },
 };
 
@@ -109,26 +109,26 @@ export const split = {
 export const features = {
   name: 'Боломжууд',
   title: ['20 гаруй жилийн', 'итгэлцэл.'],
-  lede: '“Бизнес Инвест Девелопмент ББСБ” ХХК 2005 оноос тусгай зөвшөөрөлтэй. Хуримтлал, түвшин, BiD-ийн үйлчилгээ бүгд BiD Pay-д.',
+  lede: '“Бизнес Инвест Девелопмент ББСБ” ХХК 2005 оноос тусгай зөвшөөрөлтэй. Хуримтлал, түвшин, BID-ийн үйлчилгээ бүгд BID Pay-д.',
   facts: [
     { big: '2004', small: 'онд байгуулагдсан' },
     { big: '2005', small: 'оноос тусгай зөвшөөрөлтэй ББСБ' },
   ],
   /**
-   * BiD's services, drawn as a stack of cards the way the app shows them. They are not cards: BiD offers no card
+   * BID's services, drawn as a stack of cards the way the app shows them. They are not cards: BID offers no card
    * service, so never call them карт, and never give them a chip or a contactless mark. Each shows its own wordmark
    * and one line. The first is in front; the stack turns over on its own.
    */
   services: {
-    title: 'BiD-ийн үйлчилгээ',
+    title: 'BID-ийн үйлчилгээ',
     text: 'Credit, debit, point, corporate credit. Бүгд нэг апп дээр.',
     /** Colours: bright orange, ink, a cool slate and a deep navy (see globals.css). The one-line descriptions are
      *  placeholders. */
     tiles: [
-      { id: 'debit', name: 'BiD debit', line: 'Өдөр тутмын төлбөр', tone: 'orange' },
-      { id: 'credit', name: 'BiD credit', line: 'Зээлийн эрх', tone: 'dark' },
-      { id: 'point', name: 'BiD point', line: 'Оноо цуглуулах', tone: 'slate' },
-      { id: 'corporate', name: 'BiD Corporate credit', line: 'Байгууллагын зээл', tone: 'navy' },
+      { id: 'debit', name: 'BID debit', line: 'Өдөр тутмын төлбөр', tone: 'orange' },
+      { id: 'credit', name: 'BID credit', line: 'Зээлийн эрх', tone: 'dark' },
+      { id: 'point', name: 'BID point', line: 'Оноо цуглуулах', tone: 'slate' },
+      { id: 'corporate', name: 'BID Corporate credit', line: 'Байгууллагын зээл', tone: 'navy' },
     ],
   },
   /**
@@ -168,10 +168,10 @@ export const screens = {
   title: ['Апп дотор'],
   lede: 'Аппын үндсэн дөрвөн дэлгэц.',
   items: [
-    { label: 'Дэлгэц 1', title: 'Нүүр', text: 'Эрх, төлөлт, төлөх өдөр нэг дэлгэц дээр.', image: '/img/app-home.webp', alt: 'Нүүр дэлгэц: боломжит эрх, дараагийн төлөлт' },
-    { label: 'Дэлгэц 2', title: 'Хэтэвч', text: 'Орлого, гүйлгээ, нэхэмжлэх, QR төлбөр.', image: '/img/app-wallet.webp', alt: 'Хэтэвч: BiD debit, сүүлийн гүйлгээ' },
-    { label: 'Дэлгэц 3', title: 'Миний санхүүч', text: 'Орлого, зарлагаа долоо хоног, сараар нь хар.', image: '/img/app-tracker.webp', alt: 'Орлого, зарлагын тэнцэл' },
-    { label: 'Дэлгэц 4', title: 'Түвшин', text: 'Түвшин, оноогоо эндээс хар.', image: '/img/app-tiers.webp', alt: 'Хэрэглэгчийн түвшин' },
+    { title: 'Нүүр', text: 'Эрх, төлөлт, төлөх өдөр нэг дэлгэц дээр.', image: '/img/app-home.webp', alt: 'Нүүр дэлгэц: боломжит эрх, дараагийн төлөлт' },
+    { title: 'Хэтэвч', text: 'Орлого, гүйлгээ, нэхэмжлэх, QR төлбөр.', image: '/img/app-wallet.webp', alt: 'Хэтэвч: BID debit, сүүлийн гүйлгээ' },
+    { title: 'Миний санхүүч', text: 'Орлого, зарлагаа долоо хоног, сараар нь хар.', image: '/img/app-tracker.webp', alt: 'Орлого, зарлагын тэнцэл' },
+    { title: 'Түвшин', text: 'Түвшин, оноогоо эндээс хар.', image: '/img/app-tiers.webp', alt: 'Хэрэглэгчийн түвшин' },
   ],
 };
 
@@ -179,19 +179,19 @@ export const faq = {
   name: 'Асуулт',
   title: ['Асуулт, хариулт'],
   items: [
-    { q: 'BiD Pay гэж юу вэ?', a: '“Бизнес Инвест Девелопмент ББСБ” ХХК-ийн апп. Хуваан төлөх, төлбөр тооцоо, хуримтлал, BiD shop нэг дор.' },
-    { q: 'Хаанаас татах вэ?', a: 'App Store болон Google Play дээр “BiD Pay” гэж хайгаад татна.' },
-    { q: 'Хуучин BiD апп яах вэ?', a: 'BiD апп хэвээр ажиллана. Дэлгэрэнгүйг bid.mn-ээс харна уу.' },
+    { q: 'BID Pay гэж юу вэ?', a: '“Бизнес Инвест Девелопмент ББСБ” ХХК-ийн апп. Хуваан төлөх, төлбөр тооцоо, хуримтлал, BID shop нэг дор.' },
+    { q: 'Хаанаас татах вэ?', a: 'App Store болон Google Play дээр “BID Pay” гэж хайгаад татна.' },
+    { q: 'Хуучин BID апп яах вэ?', a: 'BID апп хэвээр ажиллана. Дэлгэрэнгүйг bid.mn-ээс харна уу.' },
     { q: 'Миний мэдээлэл аюулгүй юу?', a: 'Бид мөнгө угаах, терроризмыг санхүүжүүлэхтэй тэмцэх болон хувь хүний мэдээлэл хамгаалах хууль тогтоомжийг мөрддөг. Таны мэдээлэл өндөр хамгаалалттай орчинд хадгалагдана.' },
   ],
 };
 
 export const getApp = {
-  titleDesktop: ['QR уншуулаад', 'BiD Pay-г тат'],
-  titleMobile: 'BiD Pay-г тат',
+  titleDesktop: ['QR уншуулаад', 'BID Pay-г тат'],
+  titleMobile: 'BID Pay-г тат',
   text: 'Бүртгүүлээд боломжит эрхээ шууд хар.',
   qrCaption: 'Камераар уншуулна уу',
-  qrLabel: 'BiD Pay апп татах QR код',
+  qrLabel: 'BID Pay апп татах QR код',
   stores: [
     { device: 'iPhone', name: 'App Store', href: links.appStore },
     { device: 'Android', name: 'Google Play', href: links.googlePlay },
@@ -201,7 +201,7 @@ export const getApp = {
 export const footer = {
   /** The same line as bid.mn's footer. The year is the year the site was built. */
   copyright: `© 2004-${new Date().getFullYear()} он. “БИД Санхүүгийн Нэгдэл”.`,
-  about: 'BiD Pay нь “Бизнес Инвест Девелопмент ББСБ” ХХК-ийн апп. Компани 2004 онд байгуулагдаж, 2005 оноос тусгай зөвшөөрөлтэй үйл ажиллагаа явуулж байна.',
+  about: 'BID Pay нь “Бизнес Инвест Девелопмент ББСБ” ХХК-ийн апп. Компани 2004 онд байгуулагдаж, 2005 оноос тусгай зөвшөөрөлтэй үйл ажиллагаа явуулж байна.',
   links: [
     { href: '#huvaan', label: 'Хуваан төлөх' },
     { href: '#bolomj', label: 'Боломжууд' },

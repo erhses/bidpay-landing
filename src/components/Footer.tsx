@@ -7,7 +7,7 @@ export default function Footer() {
         <div>
           <a className="logo" href="#top">
             <img src="/img/icon.webp" alt="" width={32} height={32} />
-            BiD Pay
+            BID Pay
           </a>
           <p>{footer.about}</p>
         </div>

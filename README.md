@@ -1,6 +1,6 @@
-# BiD Pay landing page
+# BID Pay landing page
 
-The public landing page for the BiD Pay app. One page, in Mongolian, built with Next.js (App Router), React and
+The public landing page for the BID Pay app. One page, in Mongolian, built with Next.js (App Router), React and
 TypeScript. The hero is a live 3D scene drawn with three.js.
 
 ## Run it
@@ -27,8 +27,8 @@ The site's public address is `siteUrl` in `src/content/site.ts`. It goes into th
 
 ## Deploy
 
-The site deploys the same way as the BiD landing (`bid-landing-front-new`): a Docker image is built on your machine,
-copied to the BiD server (`103.153.141.134`, into `/home/cloudmn/bidpay/`, created on the first push) and run there. It needs Docker running
+The site deploys the same way as the BID landing (`bid-landing-front-new`): a Docker image is built on your machine,
+copied to the BID server (`103.153.141.134`, into `/home/cloudmn/bidpay/`, created on the first push) and run there. It needs Docker running
 locally and SSH access to the server as `root`. The `Makefile` holds every step and every setting, with
 nothing else to set: the site's address lives in the code (`siteUrl` in `src/content/site.ts`). To deploy:
 
@@ -46,7 +46,7 @@ That runs three steps, which also work on their own:
 
 The container listens on port 3004 (that server already uses 3001, 3003 and 8086), restarts with the server, and serves
 plain HTTP. On the server, nginx serves `https://bidpay.mn` and `www.bidpay.mn` and passes them to `127.0.0.1:3004`
-(`/etc/nginx/conf.d/bidpay.conf`, next to the BiD sites' `bid_web.conf`; a copy is in `deploy/nginx-bidpay.conf`).
+(`/etc/nginx/conf.d/bidpay.conf`, next to the BID sites' `bid_web.conf`; a copy is in `deploy/nginx-bidpay.conf`).
 Plain `http://` is redirected to `https://bidpay.mn`. The certificate is Let's Encrypt, from certbot, and renews by
 itself. Deploys never touch nginx. Any of the Makefile's settings can be changed per run, e.g.
 `make ssh-deploy HOST_PORT=3010`.
@@ -114,7 +114,7 @@ The copy uses the real prerendered markup and stylesheet, and the real 3D module
   light. All of it is defined once in `src/three/kit.js`: the palette, the `clay()` material, the light, and every
   model (phone, price slab, headphones, payment pieces, cards, coins, tier medals). New objects belong there too.
 - `src/three/bp3d.js` is the live hero scene; `src/three/stills.js` poses the still images. Both build from the kit.
-- The stills (`hero-poster.webp`, and `s-choose.webp`, the Beats-style headphones with the BiD mark on the cup, shown as the product in section 2's phone; the
+- The stills (`hero-poster.webp`, and `s-choose.webp`, the Beats-style headphones with the BID mark on the cup, shown as the product in section 2's phone; the
   mark is cut from `public/img/icon.webp` when it renders)
   are rendered, never drawn by hand. After changing a model, render them all again (or name the ones to render,
   e.g. `render-stills.js choose`, which skips the hero poster):
@@ -127,7 +127,7 @@ The copy uses the real prerendered markup and stylesheet, and the real 3D module
   `npx playwright install chromium`). Every still is framed by its own outline at the same camera angle, on a
   transparent background; the page puts each on the same plate.
 - Section 2 (`Split.tsx`) shows the three steps beside a phone that plays them in the app's own look: the
-  product in BiD shop, the split sheet, then the home screen with the first part paid and a "Төлөлт амжилттай"
+  product in BID shop, the split sheet, then the home screen with the first part paid and a "Төлөлт амжилттай"
   toast. The phone is plain HTML and CSS; grey lines stand in for every name and figure, and the number of parts
   changes each time the flow starts over (2 to 6). Scrolling drives it: `SplitMotion.tsx` makes `.ftrack` taller
   than the flow, the flow sticks, and how far the visitor has scrolled through picks the screen (it sets `data-s`
@@ -149,18 +149,18 @@ The copy uses the real prerendered markup and stylesheet, and the real 3D module
 
 ## Before launch
 
-These are placeholders or unconfirmed and need a decision from the BiD Pay team:
+These are placeholders or unconfirmed and need a decision from the BID Pay team:
 
 - **Wording.** All Mongolian copy in `src/content/site.ts` is a first draft.
 - **Number of payments.** The page never states one number. The hero shows examples from 2 to 6
   (`hero.cycles` in `site.ts`), which is the team's working range, not yet confirmed. Also unconfirmed: whether
   payments are equal, and anything about fees or interest (the page says nothing on either).
 - **Amounts.** The figures in the hero are examples. The rest of the page shows none.
-- **Services.** Section 3 shows BiD credit, debit, point and Corporate credit with their wordmarks (in
-  `research/assets/`), drawn as a stack of cards. They are not cards: BiD offers no card service, so the copy never
-  says карт and the cards carry no chip or contactless mark. Credit, debit and point are BiD's real wordmarks.
-  Corporate credit's was made here: BiD's real logo cut from the credit wordmark, with "Corporate credit" set in
-  Questrial, the closest match to the wordmark lettering. Replace it with the official file if BiD has one.
+- **Services.** Section 3 shows BID credit, debit, point and Corporate credit with their wordmarks (in
+  `research/assets/`), drawn as a stack of cards. They are not cards: BID offers no card service, so the copy never
+  says карт and the cards carry no chip or contactless mark. Credit, debit and point are BID's real wordmarks.
+  Corporate credit's was made here: BID's real logo cut from the credit wordmark, with "Corporate credit" set in
+  Questrial, the closest match to the wordmark lettering. Replace it with the official file if BID has one.
   Барьцаат credit was taken off the page. Colours: bright orange, ink, a cool slate and a deep navy; the one-line
   descriptions are placeholders; confirm them.
 - **Tier screenshot.** Section 3 uses the app's own tier badges (`public/img/tiers/`, originals in

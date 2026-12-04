@@ -1,4 +1,4 @@
-/* BiD Pay 3D kit. Every object on the page is made from one material, soft clay, in two strong tones: charcoal
+/* BID Pay 3D kit. Every object on the page is made from one material, soft clay, in two strong tones: charcoal
    and brand orange, with white only for small details and printing. Tier medals add the colours people already
    read as levels (bronze, silver, gold), in the same clay. One studio light for everything. The live hero scene
    (bp3d.js) and the still images (stills.js) both build from here, so they cannot drift apart.
@@ -175,7 +175,7 @@ export function slab(opt) {
 
 /* ---------- still-life objects. Each sits on y = 0 and faces the camera; the caller turns it. ---------- */
 
-/* the BiD mark from the app icon (white swirl on orange), as a white shape on a transparent ground for printing */
+/* the BID mark from the app icon (white swirl on orange), as a white shape on a transparent ground for printing */
 function markTex(img) {
   return canvasTex(256, 256, (c, w, h) => {
     c.drawImage(img, 0, 0, w, h);
@@ -186,7 +186,7 @@ function markTex(img) {
 }
 
 /* over-ear headphones in the Beats manner, standing on their cups: tall oval cups and a wide one-piece band in orange,
-   charcoal cushions and band padding, and a round badge on each cup carrying the BiD mark where Beats puts its "b".
+   charcoal cushions and band padding, and a round badge on each cup carrying the BID mark where Beats puts its "b".
    `opt.logo` is the loaded app icon; without it the badges are left off. */
 export function headphones(opt) {
   opt = opt || {};
@@ -224,7 +224,7 @@ export function pieces(n, paid, opt) {
   return g;
 }
 
-/* two cards: a charcoal BiD card in front of an orange one */
+/* two cards: a charcoal BID card in front of an orange one */
 export function cards() {
   const g = new T.Group(), w = 2.7, h = 1.7, d = .06;
   /* this card faces the overhead light more than anything else, so it takes even less of it */
@@ -232,7 +232,7 @@ export function cards() {
   const front = new T.Group(); front.add(mesh(rbox(w, h, d, .16, .02), clay(DARK)));
   const face = canvasTex(1080, 680, (c, W, H) => {
     c.fillStyle = '#fff'; c.textBaseline = 'alphabetic';
-    c.font = '600 84px ' + FONT; c.fillText('BiD', 76, 146);
+    c.font = '600 84px ' + FONT; c.fillText('BID', 76, 146);
     c.font = '500 46px ' + FONT; c.globalAlpha = .6; c.fillText('••••  ••••  ••••  4173', 76, H - 82); c.globalAlpha = 1;
   });
   const print = printed(w - .02, h - .02, .15, face); print.position.z = d / 2 + .002; front.add(print);

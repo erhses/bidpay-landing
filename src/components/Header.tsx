@@ -55,9 +55,9 @@ export default function Header() {
         if (e.animationName === 'lift') setMode((m) => (m === 'leaving' ? 'hero' : m));
       }}
     >
-      <a className="logo" href="#top" aria-label="BiD Pay">
+      <a className="logo" href="#top" aria-label="BID Pay">
         <img src="/img/icon.webp" alt="" width={32} height={32} />
-        BiD Pay
+        BID Pay
       </a>
       <nav aria-label="Үндсэн цэс">
         {nav.map((item, i) => (

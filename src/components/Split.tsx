@@ -10,7 +10,7 @@ const Line = ({ x, y, w, h, tone }: { x: number; y: number; w: number; h?: numbe
 );
 
 /**
- * How split payment works: three steps beside a phone that plays them in BiD Pay's own look. The shop screen, the
+ * How split payment works: three steps beside a phone that plays them in BID Pay's own look. The shop screen, the
  * split sheet, then the home screen with the first part paid. Grey lines stand in for names and figures.
  * The page renders the first screen; SplitMotion moves it along as the visitor scrolls (data-s on .flow lists what
  * is on screen) and the steps double as buttons that jump to their screen.
@@ -41,7 +41,7 @@ export default function Split() {
                   <span className="f-island" />
                   <span className="f-time">9:41</span>
 
-                  {/* 1. the product in BiD shop */}
+                  {/* 1. the product in BID shop */}
                   <div className="fs fs-shop">
                     <span className="f-back">‹</span>
                     <span className="f-title">{app.shop}</span>

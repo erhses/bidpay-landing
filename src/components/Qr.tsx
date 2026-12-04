@@ -4,7 +4,7 @@ const INK = '#16181d';
 const LOGO = '/img/icon.webp';
 
 /**
- * A scannable QR code with the BiD Pay icon in the middle, drawn as SVG on the server so it needs no script in the
+ * A scannable QR code with the BID Pay icon in the middle, drawn as SVG on the server so it needs no script in the
  * browser. Error correction is set to high (H, about 30% of the code can be lost), the modules under the icon are left
  * out, and the icon covers well under that share, so the code still reads.
  */

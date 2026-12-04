@@ -22,7 +22,7 @@ function GoalIcon({ kind }: { kind: 'trip' | 'phone' | 'group' | 'star' }) {
 
 /**
  * Section 3 earns trust: the licensed lender behind the app, then what you get in it, one full-width panel each.
- * BiD's services sit in a stack that turns over on its own; savings goals float and fill; the tier badge turns in a
+ * BID's services sit in a stack that turns over on its own; savings goals float and fill; the tier badge turns in a
  * spotlight. Each moves once it is on screen (FeatureMotion),
  * and all of it reads complete without script or with reduced motion.
  */

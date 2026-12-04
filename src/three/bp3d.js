@@ -1,4 +1,4 @@
-/* BiD Pay hero scene: a clay phone running the app, with the price of a purchase in front of it, cut into payments.
+/* BID Pay hero scene: a clay phone running the app, with the price of a purchase in front of it, cut into payments.
    The number of payments changes from one cycle to the next. Built from kit.js, the same material and light as every
    still image on the page. */
 import { T, clamp, inCubic, outQuint, phone as makePhone, setFont, setup, shadow, slab as makeSlab } from './kit.js';

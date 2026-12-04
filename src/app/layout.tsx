@@ -13,9 +13,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: meta.title,
   description: meta.description,
-  applicationName: 'BiD Pay',
+  applicationName: 'BID Pay',
   alternates: { canonical: '/' },
-  openGraph: { type: 'website', locale: 'mn_MN', siteName: 'BiD Pay', title: meta.title, description: meta.description, url: '/' },
+  openGraph: { type: 'website', locale: 'mn_MN', siteName: 'BID Pay', title: meta.title, description: meta.description, url: '/' },
   twitter: { card: 'summary_large_image', title: meta.title, description: meta.description },
   itunes: { appId: appStoreId },
 };

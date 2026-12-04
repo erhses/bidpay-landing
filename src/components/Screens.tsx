@@ -13,7 +13,6 @@ export default function Screens() {
                 <img src={item.image} alt={item.alt} width={603} height={1311} loading="lazy" />
               </div>
               <figcaption>
-                <span className="mono">{item.label}</span>
                 <b>{item.title}</b>
                 {item.text}
               </figcaption>
