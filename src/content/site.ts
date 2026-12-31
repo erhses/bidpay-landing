@@ -19,10 +19,10 @@ export const links = {
 export const appStoreId = '6745394883';
 
 /**
- * Where both QR codes lead. It is the App Store listing for now, so an Android phone lands in the wrong store.
- * Replace it with a link that sends each phone to its own store.
+ * Where the QR code leads: our own address, which sends each phone to its own store (src/app/get/route.ts).
+ * Keep this address working once the code has been printed or shared. Where it leads can change freely.
  */
-export const qrTarget: string = links.appStore;
+export const qrTarget = `${siteUrl}/get`;
 
 export const meta = {
   title: 'BID Pay | Одоо ав. Хуваан төл.',
@@ -35,7 +35,7 @@ export const meta = {
  * stands is answered in the FAQ.
  */
 export const notice = {
-  text: 'BID аппын харилцагч уу? BID Pay-д танд зориулсан шинэ зүйл бий.',
+  text: 'BID апп-ын харилцагч уу? BID Pay-д танд зориулсан шинэ зүйл бий.',
   link: 'Татаж аваад хараарай',
   href: '#tatah',
 };
@@ -44,7 +44,9 @@ export const nav = [
   { href: '#huvaan', label: 'Хуваан төлөх' },
   { href: '#bolomj', label: 'Боломжууд' },
   { href: '#app', label: 'Апп' },
+  { href: '#zaavar', label: 'Заавар' },
   { href: '#asuult', label: 'Асуулт' },
+  { href: '/merchant', label: 'Мерчант' },
 ] as const;
 
 export const downloadLabel = 'Апп татах';
@@ -57,7 +59,7 @@ export const hero = {
   lede: 'Хүссэн зүйлээ өнөөдөр аваад, төлбөрөө хэсэгчлэн төл.',
   trust: '2005 оноос тусгай зөвшөөрөлтэй ББСБ',
   /** What the 3D scene shows, for screen readers. */
-  sceneLabel: 'Худалдан авалтын дүн хэд хэдэн төлөлт болж хуваагдана. Ард нь BID Pay апптай утас.',
+  sceneLabel: 'Худалдан авалтын дүн хэд хэдэн төлөлт болж хуваагдана. Ард нь BID Pay апп-тай утас.',
   /**
    * What the scene shows in turn: [example purchase amount, number of payments]. Each amount divides evenly.
    * The page never states one number of payments; the team's working range is 2 to 6, not yet confirmed.
@@ -80,7 +82,7 @@ export const split = {
   steps: [
     { title: 'Худалдан авалтаа сонго', text: 'BID shop эсвэл хамтрагч дэлгүүрээс хүссэн зүйлээ сонго.' },
     { title: 'Хуваан төлөхийг сонго', text: 'Төлбөр хэсгүүдэд хуваагдаж, хуваарь тэр дороо гарна.' },
-    { title: 'Хэсэг бүрийг цагт нь төл', text: 'Төлөх өдөр, үлдсэн төлөлтөө аппаасаа хараад төл.' },
+    { title: 'Хэсэг бүрийг цагт нь төл', text: 'Төлөх өдөр, үлдсэн төлөлтөө апп-аасаа хараад төл.' },
   ],
   /**
    * The phone beside the steps plays the same three steps in the app's own look. Grey lines stand in for every name
@@ -166,7 +168,7 @@ export const features = {
 export const screens = {
   name: 'Апп',
   title: ['Апп дотор'],
-  lede: 'Аппын үндсэн дөрвөн дэлгэц.',
+  lede: 'Апп-ын үндсэн дөрвөн дэлгэц.',
   items: [
     { title: 'Нүүр', text: 'Эрх, төлөлт, төлөх өдөр нэг дэлгэц дээр.', image: '/img/app-home.webp', alt: 'Нүүр дэлгэц: боломжит эрх, дараагийн төлөлт' },
     { title: 'Хэтэвч', text: 'Орлого, гүйлгээ, нэхэмжлэх, QR төлбөр.', image: '/img/app-wallet.webp', alt: 'Хэтэвч: BID debit, сүүлийн гүйлгээ' },
@@ -205,7 +207,9 @@ export const footer = {
   links: [
     { href: '#huvaan', label: 'Хуваан төлөх' },
     { href: '#bolomj', label: 'Боломжууд' },
+    { href: '/zaavar', label: 'Заавар' },
     { href: '#asuult', label: 'Асуулт' },
+    { href: '/merchant', label: 'Мерчант' },
     { href: links.bid, label: 'bid.mn', external: true },
   ],
 };

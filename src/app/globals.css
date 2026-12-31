@@ -41,7 +41,8 @@ button { font: inherit; color: inherit }
 .logo { display: flex; align-items: center; gap: 10px; font: 600 19px var(--f-head); letter-spacing: -.02em }
 .logo img { width: 32px; height: 32px; border-radius: 9px }
 .top nav { display: flex; gap: 2px; margin-left: auto; margin-right: 8px }
-.top nav a { padding: 9px 15px; border-radius: 99px; font-size: 15.5px; color: var(--mute); transition: color .15s, background .15s }
+.top nav a { white-space: nowrap; padding: 9px 15px; border-radius: 99px; font-size: 15.5px; color: var(--mute); transition: color .15s, background .15s }
+@media (max-width: 1010px) { .top nav a { padding-inline: 9px; font-size: 15px } }
 .top nav a:hover { color: var(--orange) }
 .top nav a.on { color: var(--ink); background: var(--alt) }
 /* Once the hero has scrolled away, the same header returns as a floating bar. */
@@ -80,7 +81,7 @@ html[data-3d] .view .poster { opacity: 0; animation: unhide 0s linear 5s forward
 .sec.alt { background: var(--alt); border-block: 1px solid var(--line) }
 .head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .7fr); gap: 20px 48px; align-items: end }
 .part { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; font: 500 16px var(--f-head) }
-.b4 { display: inline-grid; grid-template-columns: repeat(4, 20px); gap: 3px }
+.b4 { display: inline-grid; grid-template-columns: repeat(5, 18px); gap: 3px }
 .b4 b { height: 6px; border-radius: 3px; background: #cfccc3 } .b4 b.on { background: var(--orange) }
 .sec h2 { font-size: clamp(34px, 4.6vw, 66px); letter-spacing: -.04em }
 .head p { color: var(--mute); font-size: clamp(17px, 1.4vw, 20px); max-width: 26em; padding-bottom: 6px }
@@ -269,6 +270,78 @@ html[data-3d] .view .poster { opacity: 0; animation: unhide 0s linear 5s forward
 .screens figure:hover figcaption { border-top-color: var(--orange) }
 .screens figcaption b { display: block; font: 600 20px var(--f-head); color: var(--ink); letter-spacing: -.02em; margin: 6px 0 4px }
 
+/* how-to videos: cards on the landing page and /zaavar */
+/* The app from a how-to video, in the charcoal body the other phones on the page have. The video is widescreen with the
+   phone at its left, so it is blown up and shifted until only the app screen shows: 408 x 890 at 241, 126 in the
+   1920 x 1080 frame (the same numbers as in research/tools/guide-focus.py). */
+.gdev { position: relative; display: block; width: 100%; aspect-ratio: 434 / 916; border-radius: 14.5% / 6.9%; background: #2a2c33; box-shadow: 0 22px 44px rgba(22, 24, 29, .17), 0 3px 8px rgba(22, 24, 29, .08) }
+.gdev > span { position: absolute; inset: 1.42% 3%; overflow: hidden; border-radius: 12% / 5.5%; background: #f1f4f6; isolation: isolate }
+.gdev img { width: 100%; height: 100%; object-fit: cover }
+.gdev video { position: absolute; left: -59.07%; top: -14.16%; width: 470.6%; max-width: none; height: auto; aspect-ratio: 16 / 9 }
+
+.gcards { margin-top: clamp(32px, 4.4vw, 60px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px) clamp(14px, 2vw, 26px) }
+.gcards.three { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.gcard { display: block; min-width: 0; border-radius: 22px }
+.gthumb { container-type: inline-size; position: relative; display: block; aspect-ratio: 1 / .86; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(90% 80% at 50% 30%, #fff, #f1efe9) }
+/* the phone stands in the plate with the action (--f, 0 top to 1 bottom) in the middle, never past its own ends */
+.gthumb .gdev { position: absolute; left: 19%; top: 0; width: 62%; translate: 0 clamp(-54cqw, 41cqw - var(--f) * 131cqw, 9cqw); transition: transform .5s cubic-bezier(.2, .8, .2, 1) }
+.gcard:hover .gdev { transform: translateY(-5px) }
+.gthumb i { position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; padding-left: 2px; background: var(--ink); color: #fff; box-shadow: 0 4px 12px rgba(22, 24, 29, .2); transition: background .15s }
+.gcard:hover .gthumb i { background: var(--orange) }
+.gname { display: block; margin-top: 14px }
+.gname b { display: block; font: 600 19px/1.25 var(--f-head); letter-spacing: -.02em; text-wrap: balance; transition: color .15s }
+.gcard:hover .gname b { color: var(--orange-press) }
+.gname small { display: flex; gap: 14px; margin-top: 5px; font-size: 15px; color: var(--mute) }
+.gmore { margin-top: clamp(28px, 3.4vw, 44px) }
+
+.gpage { padding-top: 104px }
+.gpage h1 { font-size: clamp(38px, 5vw, 68px); letter-spacing: -.04em; line-height: 1.02 }
+.ghead p { margin-top: 14px; color: var(--mute); font-size: clamp(17px, 1.4vw, 20px); max-width: 32em }
+.ggroup { margin-top: clamp(48px, 6vw, 84px) }
+.ggroup h2 { font-size: clamp(23px, 2.2vw, 30px); letter-spacing: -.025em }
+.ggroup .gcards { margin-top: 22px }
+
+/* the player: steps, phone and words side by side on one light panel */
+.gpage.one { padding-top: 92px }
+.gplay { display: grid; grid-template: "title stage tell" auto "steps stage tell" 1fr / minmax(0, 1fr) auto minmax(0, 1.12fr); column-gap: clamp(28px, 4.6vw, 68px); padding: clamp(26px, 3.4vw, 46px); border: 1px solid var(--line); border-radius: 32px; background: radial-gradient(56% 74% at 46% 46%, #fff 20%, rgba(255, 255, 255, 0)), #f1efe9 }
+.gtitle { grid-area: title }
+.gplay h1 { font-size: clamp(28px, 2.7vw, 38px); letter-spacing: -.035em; line-height: 1.08 }
+.gback { display: inline-flex; align-items: center; gap: 7px; margin: -6px 0 12px -3px; padding: 6px 3px; font: 500 16px var(--f-head); color: var(--mute); transition: color .15s }
+.gback:hover { color: var(--orange-press) }
+.gstage { grid-area: stage; position: relative; align-self: center; width: clamp(236px, (100svh - 210px) * .474, 318px); cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent }
+.gstage .gdev { transition: transform .9s cubic-bezier(.3, .7, .2, 1) }
+.gbig { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; display: grid; place-items: center; padding-left: 4px; background: rgba(22, 24, 29, .9); color: #fff; opacity: 0; transform: scale(.8); transition: opacity .2s, transform .3s cubic-bezier(.2, .8, .2, 1); pointer-events: none }
+.gbig svg { width: 30px; height: 30px }
+.gstage.paused .gbig { opacity: 1; transform: none }
+.gtell { grid-area: tell; align-self: center; min-width: 0 }
+.gbars { display: flex; gap: 4px }
+.gbars i { --p: 0; flex: 1; height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--orange) calc(var(--p) * 100%), #d3d0c7 0) }
+.gcaps { display: grid; margin-top: 24px }
+.gcaps > div { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(8px) }
+.gcaps > .on { visibility: visible; opacity: 1; transform: none; transition: opacity .35s, transform .45s cubic-bezier(.2, .8, .2, 1) }
+.gcaps h2 { font-size: clamp(25px, 2.7vw, 36px); letter-spacing: -.03em; line-height: 1.12 }
+.gcaps p { margin-top: 12px; color: var(--mute); font-size: clamp(17px, 1.45vw, 19px); line-height: 1.5; max-width: 30em }
+.gfail { position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 11px 16px; border-radius: 16px; background: rgba(22, 24, 29, .92); color: #fff; font-size: 15px; line-height: 1.4; text-align: center }
+.gctl { display: flex; align-items: center; gap: 10px; margin-top: 26px }
+.gctl .btn { border: 0; cursor: pointer; padding: 16px 34px; text-align: center }
+.ground { flex: none; width: 52px; height: 52px; padding: 0; border: 1px solid #c9c6bd; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--ink); cursor: pointer; transition: border-color .15s, color .15s, transform .15s }
+.ground:hover { border-color: var(--orange); color: var(--orange-press) } .ground:active { transform: scale(.95) }
+.ground:disabled { opacity: .4; pointer-events: none }
+.gsteps { grid-area: steps; list-style: none; margin: 22px 0 0; padding: 0 }
+.gsteps li { position: relative; padding-left: 40px }
+/* the line runs from under each number to the next one */
+.gsteps li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 33px; bottom: -7px; width: 2px; background: #d3d0c7 }
+.gsteps li.done:not(:last-child)::after { background: var(--orange) }
+.gsteps button { display: block; width: 100%; margin: 0; padding: 8px 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--mute); font: 500 16.5px/1.35 var(--f-head); letter-spacing: -.01em; transition: color .15s }
+.gsteps button:hover { color: var(--ink) }
+.gsteps button i { position: absolute; left: 0; top: 7px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #f7f6f2; box-shadow: inset 0 0 0 2px #d3d0c7; color: var(--mute); font: 600 12.5px/1 var(--f-head); transition: background .2s, box-shadow .2s, color .2s }
+.gsteps button i:empty::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor }
+.gsteps li.done button i { box-shadow: inset 0 0 0 2px var(--orange) }
+.gsteps li.on button { color: var(--ink); font-weight: 600 }
+.gsteps li.on button i { background: var(--ink); box-shadow: none; color: #fff }
+/* without script the steps are simply all there to read */
+@media (scripting: none) { .gcaps { gap: 24px } .gcaps > div { grid-area: auto; visibility: visible; opacity: 1; transform: none } .gctl, .gbars, .gsteps, .gbig { display: none } }
+
 /* questions */
 .faq { margin-top: clamp(28px, 3.6vw, 48px); border-top: 1px solid var(--ink) }
 .faq details { border-bottom: 1px solid var(--line) }
@@ -278,6 +351,89 @@ html[data-3d] .view .poster { opacity: 0; animation: unhide 0s linear 5s forward
 .faq summary::after { content: "+"; font: 400 28px/1 var(--f-head); color: var(--orange); transition: rotate .25s }
 .faq details[open] summary::after { rotate: 45deg }
 .faq p { color: var(--mute); max-width: 44em; padding: 0 0 24px }
+
+/* merchants: the band on the landing page, and /merchant */
+.mband .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(20px, 5vw, 80px); align-items: center }
+.mband img { width: 100%; height: auto; margin-block: -9% }
+.mband h2 { font-size: clamp(34px, 3.9vw, 56px); letter-spacing: -.04em }
+.mband p { margin: 18px 0 28px; color: var(--mute); font-size: clamp(17px, 1.4vw, 20px); max-width: 27em }
+
+/* one shop, one story: the words scroll in the first column while the shop stays put in the second. .night is the form. */
+.mstory { background: var(--bg); transition: background-color 1.1s ease }
+.mstory.night { background: var(--ink) }
+.mgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); column-gap: clamp(24px, 3vw, 56px) }
+.mstage { grid-column: 2; grid-row: 1 / span 3; align-self: start; position: sticky; top: 0; height: 100vh; height: 100svh; margin-right: clamp(-90px, -4vw, 0px); pointer-events: none }
+.mstage canvas { position: absolute; top: 0; left: -9%; width: 109%; height: 100%; display: block; opacity: 0; transition: opacity .8s; -webkit-mask: linear-gradient(90deg, transparent, #000 9%); mask: linear-gradient(90deg, transparent, #000 9%) }
+.mstage .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
+html[data-3d] .mstage .poster { opacity: 0; animation: unhide 0s linear 5s forwards }
+.mstory.live .mstage canvas { opacity: 1 } .mstory.live .mstage .poster { opacity: 0; animation: none }
+.mhero, .mbeats, .mapply { grid-column: 1; min-width: 0 }
+.mhero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: 96px 60px }
+.mhero h1 { font-size: clamp(38px, 5.3vw, 80px); letter-spacing: -.045em; line-height: 1 }
+.mhero p { margin: 24px 0 32px; color: var(--mute); font-size: clamp(18px, 1.55vw, 22px); line-height: 1.45; max-width: 23em }
+.mhero small { margin-top: 18px; font-size: 15px; color: var(--mute) }
+.mbeats section { min-height: 86vh; display: flex; flex-direction: column; justify-content: center }
+.mbeats h2, .mapply h2 { font-size: clamp(34px, 4.3vw, 64px); letter-spacing: -.04em; line-height: 1.03 }
+.mbeats p { margin-top: 18px; color: var(--mute); font-size: clamp(18px, 1.55vw, 22px); line-height: 1.45; max-width: 21em }
+.mapply { min-height: 100vh; padding-block: clamp(80px, 14vh, 150px) clamp(64px, 9vw, 120px); scroll-margin-top: -40px }
+.mapply h2, .mapply > p, .mapply > small { transition: color .8s }
+.mapply > p { margin: 16px 0 30px; color: var(--mute); font-size: clamp(17px, 1.4vw, 20px); max-width: 26em }
+.mapply > small { display: block; margin-top: 20px; font-size: 15.5px; color: var(--mute) }
+.mapply:has(.mdone) { display: flex; flex-direction: column; justify-content: center }
+.mapply:has(.mdone) > :is(h2, p, small) { display: none }
+.night .mapply h2 { color: #fff } .night .mapply > p, .night .mapply > small { color: #b4b6bd }
+
+.mcard { --flap: clamp(26px, 3vw, 38px); position: relative; min-width: 0; padding: calc(var(--flap) + clamp(26px, 2.6vw, 34px)) clamp(18px, 2.7vw, 34px) clamp(20px, 2.7vw, 34px); border-radius: 24px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); scroll-margin-top: 24px }
+/* the form is a shop counter: the same awning as the shop's hangs over it */
+.mcard::before { content: ""; position: absolute; z-index: 1; left: -7px; right: -7px; top: -9px; height: calc(var(--flap) + 9px); border-radius: 14px 14px 0 0; filter: drop-shadow(0 5px 6px rgba(22, 24, 29, .14));
+  background: repeating-linear-gradient(90deg, var(--orange) 0 calc(100% / 11), #ebe7dd 0 calc(200% / 11));
+  -webkit-mask: radial-gradient(50% 100% at 50% 0, #000 96%, transparent) 0 100% / calc(100% / 11) calc(var(--flap) * .62) repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--flap) * .6) no-repeat;
+  mask: radial-gradient(50% 100% at 50% 0, #000 96%, transparent) 0 100% / calc(100% / 11) calc(var(--flap) * .62) repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--flap) * .6) no-repeat }
+.mcard h3 { margin-top: 18px; font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -.03em; line-height: 1.1; outline: 0 }
+.mprog { display: flex; align-items: center; gap: 16px }
+.mprog small { flex: none; font-size: 15px; color: var(--mute) }
+.mbars { flex: 1; display: flex; gap: 5px }
+.mbars i { flex: 1; height: 6px; border-radius: 3px; background: #e3e0d8; overflow: hidden }
+.mbars i::after { content: ""; display: block; height: 100%; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2, .7, .2, 1) }
+.mbars i.on::after { transform: none }
+.mcard fieldset { min-width: 0; margin: 22px 0 0; padding: 0; border: 0 }
+.mcard legend, .mfield label { padding: 0; font: 600 16px/1.35 var(--f-head); letter-spacing: -.01em }
+.mtypes { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.mtype { position: relative; padding: 16px 44px 17px 18px; border-radius: 18px; box-shadow: inset 0 0 0 1px #c9c6bd; cursor: pointer; transition: box-shadow .15s }
+.mtype b { display: block; font: 600 18px/1.3 var(--f-head); letter-spacing: -.02em }
+.mtype span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.4; color: var(--mute) }
+.mtype input { appearance: none; position: absolute; right: 16px; top: 18px; width: 20px; height: 20px; margin: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px #c9c6bd; cursor: pointer; transition: box-shadow .15s }
+.mtype:hover { box-shadow: inset 0 0 0 1px var(--ink) }
+.mtype:has(:checked) { box-shadow: inset 0 0 0 2px var(--ink) } .mtype input:checked { box-shadow: inset 0 0 0 6px var(--orange) }
+.msays { margin-top: 8px; color: var(--mute); font-size: 17px; line-height: 1.4 } .msays span { display: inline-block; animation: rise .45s cubic-bezier(.2, .8, .2, 1) both }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.mgoods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.mgoods label { position: relative; display: flex; align-items: center; gap: 6px; min-height: 66px; padding: 2px 12px 4px 4px; border-radius: 18px; background: #f6f4ef; cursor: pointer; transition: background .15s, box-shadow .15s }
+.mgoods input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.mgoods img { flex: none; width: 84px; height: auto; transition: transform .35s cubic-bezier(.2, .8, .2, 1) }
+.mgoods span { min-width: 0; font: 500 15.5px/1.25 var(--f-head); letter-spacing: -.01em }
+.mgoods label:hover { background: #efece4 } .mgoods label:hover img { transform: scale(1.08) rotate(-3deg) }
+.mgoods label:has(:checked) { background: #fff; box-shadow: inset 0 0 0 2px var(--ink) } .mgoods :checked + img { transform: scale(1.16) rotate(-4deg) }
+.mgoods label:has(:focus-visible), .mtype:has(:focus-visible) { outline: 2px solid var(--orange); outline-offset: 2px } .mtype :focus-visible { outline: 0 }
+.mcount { margin-top: 8px; display: grid; grid-template-columns: 54px 1fr 54px; border: 1px solid #c9c6bd; border-radius: 14px; background: #fff; overflow: hidden }
+.mcount button { border: 0; background: #f6f4ef; font: 500 24px/1 var(--f-head); cursor: pointer; transition: background .15s } .mcount button:hover { background: var(--orange); color: #fff } .mcount button:disabled { background: #f6f4ef; color: #b9b7b0; cursor: default }
+.mcard .mcount input { height: 52px; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; text-align: center; font: 600 19px var(--f-head) } .mcount:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(246, 116, 32, .2) }
+.mfields { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 14px; align-items: start }
+.mfield { grid-column: 1 / -1; min-width: 0 } .mfield.half { grid-column: auto }
+.mfield label { display: flex; justify-content: space-between; align-items: baseline; gap: 10px }
+.mfield small { flex: none; font: 400 14px var(--f-body); letter-spacing: 0; color: var(--mute) }
+.mfield input { display: block; width: 100%; height: 54px; margin-top: 8px; padding: 0 16px; border: 1px solid #c9c6bd; border-radius: 14px; background: #fff; color: var(--ink); font: 400 17px var(--f-body); transition: border-color .15s, box-shadow .15s }
+.mfield input::placeholder { color: #77787f }
+.mfield input:hover { border-color: var(--ink) }
+.mfield input:focus { outline: 0; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(246, 116, 32, .2) }
+.mfield.wrong input { border-color: #c62f1d }
+.merr { margin-top: 8px; font-size: 15px; line-height: 1.4; color: #b52818 }
+.mact { margin-top: 32px; display: flex; gap: 10px }
+.mact .btn { border: 0; cursor: pointer; min-height: 54px } .mact .btn.line { background: none; box-shadow: inset 0 0 0 1px #c9c6bd }
+.mact .btn.fill { margin-left: auto; min-width: 200px; text-align: center } .mact .btn:disabled { opacity: .6; cursor: default }
+.mdone { display: grid; justify-items: center; align-content: center; text-align: center; min-height: 440px } .mdone p, .mclosed p { margin: 12px 0 28px; color: var(--mute); font-size: 18px; max-width: 24em }
+.mdone h3 { margin-top: 24px } .mdone small { margin-top: 26px; font-size: 14px; color: var(--mute) }
+.mclosed p { margin-top: 0 }
 
 /* closing: light; on a computer the QR code is the thing to look at */
 .get { padding-block: clamp(56px, 7.5vw, 112px) }
@@ -305,6 +461,14 @@ footer .legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid #2b2d
 [data-rv] { transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--d, 0) * 90ms) }
 [data-rv="pre"] { opacity: 0; transform: translateY(30px) }
 
+/* a laptop screen is low: the first step, with its button, has to fit on it */
+@media (min-width: 901px) { .mapply:has(.mdone) { scroll-margin-top: 0 } }
+@media (min-width: 901px) and (max-height: 760px) { .mcard .mact { margin-top: 12px } .mcard { scroll-margin-top: 18px } }
+@media (min-width: 901px) and (max-height: 900px) {
+  .mgoods { gap: 6px } .mgoods label { min-height: 54px; padding-block: 1px } .mgoods img { width: 66px } .mgoods span { font-size: 14.5px; line-height: 1.2 }
+  .mcard { padding-bottom: 24px } .mcard h3 { margin-top: 12px } .mcard fieldset { margin-top: 16px } .mtype { padding-block: 11px 12px } .mtype input { top: 14px } .mact { margin-top: 20px }
+}
+@media (min-width: 901px) and (max-width: 1120px) { .mgoods label { padding-block: 5px } }
 @media (max-width: 900px) {
   .top nav { display: none } .top .btn { margin-left: auto }
   .hero-in { grid-template-columns: 1fr; min-height: 0; gap: 4px; padding-top: 92px }
@@ -328,11 +492,51 @@ footer .legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid #2b2d
   .screens { grid-template-columns: repeat(4, 62vw); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-inline: calc(max(16px, env(safe-area-inset-left, 0px)) * -1); padding-inline: max(16px, env(safe-area-inset-left, 0px)); scrollbar-width: none }
   .screens figure { scroll-snap-align: center }
   .get .panel { grid-template-columns: 1fr }
+  .mband .wrap, .mgrid { grid-template-columns: minmax(0, 1fr) } .mband img { max-width: 520px; margin: -4% auto -2% }
+  /* the shop keeps a strip at the top of the screen, and the words pass under it */
+  .mhero { min-height: 0; padding-block: 88px 10px }
+  .mstage { grid-column: 1; grid-row: auto; z-index: 4; height: clamp(210px, 36vh, 340px); height: clamp(210px, 36svh, 340px); margin-inline: calc(max(clamp(16px, 4vw, 44px), env(safe-area-inset-left, 0px)) * -1); background-color: var(--bg); transition: background-color 1.1s ease, clip-path .3s ease }
+  .mstage::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 22px; background-color: inherit; -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent) }
+  .mstage canvas { transition: opacity .8s, transform .3s ease; left: 0; width: 100%; -webkit-mask: none; mask: none }
+  /* while typing, the keyboard needs the room: the whole shop shrinks into a lower strip */
+  .mapply > h2, .mapply > p { transition: color .8s, opacity .25s } .mstory:has(.mfield input:focus) :is(.mapply > h2, .mapply > p) { opacity: 0 }
+  .mfield input { scroll-margin-block: calc(36vh + 48px) 24px }
+  .mstage { clip-path: inset(0 0 -22px 0) } .mstage canvas { transform-origin: 50% 0 }
+  .mstory:has(.mfield input:focus) .mstage { clip-path: inset(0 0 38% 0) } .mstory:has(.mfield input:focus) .mstage canvas { transform: scale(.62) }
+  .night .mstage { background-color: var(--ink) }
+  .mbeats section { min-height: 48vh; justify-content: flex-start; padding-top: 34px }
+  .mapply { min-height: 0; padding-top: 34px; scroll-margin-top: 36vh } .mcard { scroll-margin-top: calc(36vh + 24px) }
+  .gcards, .gcards.three { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  /* one column that fits a phone held in one hand: title, a view onto the app, the step, and buttons at the thumb */
+  .gpage.one { padding-top: 78px }
+  .gplay { display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 0; background: none; scroll-margin-top: 10px }
+  .gtitle { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; min-height: 44px }
+  .gplay h1 { font-size: clamp(21px, 5.9vw, 32px); text-wrap: pretty }
+  .gback { flex: none; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 50%; background: var(--alt); color: var(--ink) } .gback span { display: none }
+  .gstage { width: 100%; height: clamp(212px, 100svh - 396px, 600px); overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: radial-gradient(80% 70% at 50% 35%, #fff, #f1efe9) }
+  .gstage .gdev { width: min(74%, 300px); margin: 16px auto }
+  .gtell { align-self: stretch; margin-top: 16px; display: contents }
+  .gbars { margin-top: 16px } .gcaps { margin-top: 14px }
+  .gcaps h2 { font-size: clamp(21px, 5.8vw, 28px) } .gcaps p { margin-top: 6px; font-size: 16.5px; line-height: 1.45 }
+  .gctl { position: sticky; bottom: 0; z-index: 5; margin: 6px calc(max(clamp(16px, 4vw, 44px), env(safe-area-inset-left, 0px)) * -1) 0; padding: 10px max(clamp(16px, 4vw, 44px), env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(rgba(247, 246, 242, 0), var(--bg) 14px) }
+  .gctl .btn { flex: 1 }
+  .gsteps { margin-top: 26px }
+  .gsteps button { padding: 11px 0; font-size: 17px } .gsteps button i { top: 9px } .gsteps li:not(:last-child)::after { top: 35px; bottom: -9px }
 }
 @media (max-width: 560px) {
+  /* cards become rows, so every guide is in view without swiping */
+  .gcards, .gcards.three { grid-template-columns: 1fr; gap: 14px }
+  .gcard { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; align-items: center }
+  .gthumb { border-radius: 18px } .gthumb i { right: 7px; bottom: 7px; width: 32px; height: 32px } .gthumb i svg { width: 10px }
+  .gname { margin-top: 0 } .gname b { font-size: 18px }
+  .gpage:not(.one) { padding-top: 88px }
   .facts { display: grid; gap: 0 } .facts li { display: grid; grid-template-columns: 4.2em 1fr; align-items: baseline; gap: 12px; padding: 12px 0; margin: 0; border-right: 0; border-top: 1px solid var(--line) } .facts b { font-size: 30px; margin: 0 }
   .bigqr, .d-only { display: none } .m-only { display: inline }
   .act .btn { flex: 1; text-align: center }
+  .mhero .btn, .mband .btn { display: block; align-self: stretch; text-align: center }
+  .mfield.half { grid-column: 1 / -1 } .mtypes { grid-template-columns: 1fr }
+  .mgoods label { min-height: 70px; padding-right: 8px; gap: 2px } .mgoods img { width: 62px } .mgoods span { font-size: 14px }
+  .mtypes { gap: 8px } .mact .btn { padding-inline: 20px } .mact .btn.fill { flex: 1; min-width: 0 }
 }
-@media (max-width: 370px) { .fphone { zoom: .9 } }
+@media (max-width: 370px) { .fphone { zoom: .9 } .mgoods img { width: 50px } .mgoods span { font-size: 13.5px } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *, *::before, *::after { transition: none !important; animation: none !important } }

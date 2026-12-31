@@ -42,6 +42,7 @@ That runs three steps, which also work on their own:
 | --- | --- |
 | `make build` | Builds the `bidpay-landing` image for `linux/amd64`. |
 | `make push` | Saves the image to `bidpay-landing.tar` and copies it to `/home/cloudmn/bidpay/` on the server with `scp`. |
+| `make videos` | Copies the how-to videos to the server. Not part of `full-deploy`; see "How-to videos". |
 | `make ssh-deploy` | On the server: loads the image, replaces the `bidpay-landing` container, and prints its status and logs. |
 
 The container listens on port 3004 (that server already uses 3001, 3003 and 8086), restarts with the server, and serves
@@ -68,11 +69,53 @@ builds on Vercel with no settings, if a preview address is ever needed.
 | `src/content/site.ts` | All wording, links, example amounts. Change text here, not in the components. |
 | `src/app/layout.tsx` | Fonts, page title and description, share and app-banner tags. |
 | `src/app/globals.css` | All styles. Colours and type are the variables at the top. |
-| `src/components/` | One file per section of the page, top to bottom: `Notice`, `Header`, `Hero`, `Split`, `Features` (with `TierBadge`), `Screens`, `Faq`, `Download`, `Footer`. |
+| `src/components/` | One file per section of the page, top to bottom: `Notice`, `Header`, `Hero`, `Split`, `Features` (with `TierBadge`), `Screens`, `Guides`, `Faq`, `Download`, `Footer`. |
 | `src/three/` | The 3D kit (`kit.js`), the hero scene built from it (`bp3d.js`), and the poses for the still images (`stills.js`). |
 | `public/img/` | App screenshots, the rendered 3D stills, the icon. |
 | `prototype/` | An earlier approved prototype, kept for reference only; the page has moved on since. Not part of the build. |
 | `research/` | The design research board and its capture scripts. Not part of the build. |
+
+## How-to videos
+
+Eleven short videos show how to do things in the app. The landing page shows the first four (section `Guides`);
+`/zaavar` lists them all, and each has its own address, e.g. `/zaavar/nuuts-ug-sergeeh`, to send to a customer.
+
+- **The files** are `public/video/<slug>.mp4` and are not in git or in the Docker image. On the server they live in
+  `/home/cloudmn/uploads/bidpay/`, which `make ssh-deploy` mounts into the container (read-only). Everything in that
+  folder is public under `/video/`, so keep it to our videos: `uploads/` itself belongs to the BID website. Copy them there once
+  with `make videos`, before the first deploy that needs them. Later deploys leave them alone.
+- **Titles, order and written steps** are in `src/content/guides.ts`. Each step has the second it starts, so the page
+  can follow the video and jump to a step.
+- **The player** (`GuidePlayer.tsx`) shows only the phone from the widescreen video, enlarged with CSS, and writes the
+  step out beside it, because neither can be read at phone size in the original. On small screens the view glides to
+  the part of the app each step is about; those positions are in `src/content/guide-focus.json`, found by
+  `research/tools/guide-focus.py`. This relies on the videos' shared layout: 1920 x 1080 with the phone in the same
+  place. If a video fails to load, the steps still work as a written guide.
+- **To add or replace one:** put the MP4 (H.264) in `public/video`, add or update its entry in `guides.ts`, add
+  `<slug>.webp` (the app screen alone: 408 x 890 at 241, 126 in the frame, taken at `thumbAt`) and
+  `<slug>-poster.webp` (1280 x 720, a full frame) to `public/img/zaavar`, run `python3 research/tools/guide-focus.py`,
+  then `make videos` and `make full-deploy`. Under an existing name, browsers may show the
+  old video for up to a day.
+- The videos have music only, no speech, so they start muted.
+
+## Merchant page
+
+`/merchant` is for shops that want to take BID Pay, and the band before the download section leads to it. All its
+wording and fields are in `src/content/merchant.ts`; the form is `src/components/MerchantForm.tsx`.
+
+- **The form is a design for now.** It sends nothing. While `merchantForm.ready` is `false`, the live site shows a link
+  to the team's Google Form in its place; `npm run dev` shows the whole form, including the thank-you screen.
+- The fields follow the Google Form and line up with `shop_merchants` in admin-back. To connect it: replace `send()` in
+  `MerchantForm.tsx` with the real request, then set `ready` to `true`.
+- **The shop is live 3D and reacts.** `MerchantStory.tsx` keeps it on screen while the words scroll past and tells it
+  what to do (`set({...})` in `src/three/shop3d.js`): scan the QR, show the shop in the app, stack up sales. At the
+  form it is night. The chosen business type lands on the roof, the typed name goes on the sign, a company gets an
+  upper floor, branches appear as small shops, and each finished step switches on more lights. Sending the form brings
+  the morning, opens the door and throws coins. The mushroom lamps glow all night, the street lamps come on with the
+  first answer, and the cat naps until then.
+- The ten business types are objects in `src/three/goods.js`. Their pictures on the form's buttons are stills:
+  `render-stills.js goods-tv goods-car ...`. `render-stills.js shop` renders `m-shop.webp`, which the landing page
+  shows, and which stands in for the live shop with reduced motion, without WebGL or without script.
 
 ## How the hero works
 
@@ -166,8 +209,15 @@ These are placeholders or unconfirmed and need a decision from the BID Pay team:
 - **Tier screenshot.** Section 3 uses the app's own tier badges (`public/img/tiers/`, originals in
   `research/assets/`). The Хэрэглэгчийн түвшин screenshot in the Апп дотор section still shows tier thresholds and
   point percentages, which PRODUCT.md keeps off the page.
-- **QR target.** `qrTarget` in `site.ts` is the App Store listing, so Android phones scanning it land in the
-  wrong store. Use a link that routes each phone to its own store.
+- **QR code.** It holds `https://bidpay.mn/get`, which sends iPhones to the App Store, Android phones to Google Play
+  and anything else to the download section (`src/app/get/route.ts`). It works only once that page is live, so
+  deploy before printing or sharing the code, and keep the address working afterwards.
+- **Terms shown in the how-to videos.** The registration video opens on a screen with real loan rates and limits; the
+  others mention the 15-day payment interval, the number of parts and the 5,000₮ fee for the limit check. The page
+  text leaves these out, but the videos show them. Confirm they may be public.
+- **Merchant page.** Confirm the three points (QR payment, the shop listed in the app, sales on the merchant web), that a
+  contract is the last step, and what the page may say about fees and payout times; it says nothing on either. The form
+  asks for register numbers, so it needs a privacy notice before it goes live.
 - **Legal pages.** There are no terms or privacy links yet.
 - **Real devices.** The 3D scene has been checked in a headless browser only. Test it on mid-range Android
   phones before launch.

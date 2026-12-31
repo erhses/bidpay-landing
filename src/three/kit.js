@@ -12,6 +12,9 @@ export const ORANGE = 0xe2580a, DARK = 0x2a2c33, WHITE = 0xf7f5f1, INK = 0x16181
 export const BRONZE = 0xb8743f, SILVER = 0xc2c7cf, GOLD = 0xeeac36;
 /* colours are written as sRGB hex; r128 needs them converted, or the orange washes out */
 export const C = hex => new T.Color(hex).convertSRGBToLinear();
+/* the same clay by daylight on the light page, where the tones above look burnt and heavy: the brand orange and a soft
+   slate. The merchant page's shop and its goods use these. */
+export const DAY = { [ORANGE]: 0xfb580a, [DARK]: 0x454a57 }, DAY_GLOW = .03, DAY_EXPOSURE = 1.2;
 /* how much of the overhead light each tone takes: warm colours take less, so a face turned up stays its colour
    instead of turning peach; charcoal takes a little more, so its form still reads */
 const GLOW = { [ORANGE]: .62, [GOLD]: .62, [BRONZE]: .7, [DARK]: 1.15 };
@@ -49,7 +52,7 @@ function weld(g) {
   const o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(np, 3)); o.setIndex(idx); o.computeVertexNormals(); return o;
 }
 /* disc with softened rim, axis along y */
-function disc(r, h, b) {
+export function disc(r, h, b) {
   const p = [new T.Vector2(0, -h / 2), new T.Vector2(r - b, -h / 2)];
   for (let i = 1; i < 6; i++) { const a = -Math.PI / 2 + (Math.PI / 2) * (i / 6); p.push(new T.Vector2(r - b + Math.cos(a) * b, -h / 2 + b + Math.sin(a) * b)); }
   for (let i = 0; i <= 6; i++) { const a = (Math.PI / 2) * (i / 6); p.push(new T.Vector2(r - b + Math.cos(a) * b, h / 2 - b + Math.sin(a) * b)); }
@@ -66,9 +69,9 @@ export function canvasTex(w, h, draw) { const c = document.createElement('canvas
 /* set the largest font, up to `size`, at which `text` fits in `max` pixels */
 export function fitFont(c, text, weight, size, max) { do { c.font = weight + ' ' + size + 'px ' + FONT; size -= 4; } while (size > 12 && c.measureText(text).width > max); }
 /* printing: drawn white on the canvas, tinted by the material colour (white on the charcoal and orange clay) */
-const ink = (tex, color = WHITE) => new T.MeshBasicMaterial({ map: tex, color: C(color), transparent: true, toneMapped: false, depthWrite: false });
+export const ink = (tex, color = WHITE) => new T.MeshBasicMaterial({ map: tex, color: C(color), transparent: true, toneMapped: false, depthWrite: false });
 /* a flat face carrying a texture, with uvs spread over its full rectangle */
-function printed(w, h, r, tex) {
+export function printed(w, h, r, tex) {
   const sg = new T.ShapeGeometry(rrShape(w, h, r), 16), p = sg.attributes.position, uv = sg.attributes.uv;
   for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / w + .5, p.getY(i) / h + .5);
   return new T.Mesh(sg, ink(tex));
@@ -176,7 +179,7 @@ export function slab(opt) {
 /* ---------- still-life objects. Each sits on y = 0 and faces the camera; the caller turns it. ---------- */
 
 /* the BID mark from the app icon (white swirl on orange), as a white shape on a transparent ground for printing */
-function markTex(img) {
+export function markTex(img) {
   return canvasTex(256, 256, (c, w, h) => {
     c.drawImage(img, 0, 0, w, h);
     const d = c.getImageData(0, 0, w, h), p = d.data;
@@ -268,4 +271,11 @@ export function medals() {
     g.add(m);
   });
   return g;
+}
+
+/* rbox without the near-duplicate points where lines meet arcs, which leave small lumps on thin or very round boxes */
+export function softbox(w, h, d, r, b) {
+  const pts = rrShape(w - 2 * b, h - 2 * b, r - b).getPoints(12).filter((q, i, a) => q.distanceTo(a[(i + 1) % a.length]) > .0003);
+  const g = new T.ExtrudeGeometry(new T.Shape(pts), { depth: d - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 6 });
+  g.center(); return weld(g);
 }

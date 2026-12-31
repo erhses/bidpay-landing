@@ -13,3 +13,4 @@ Makefile
 PRODUCT.md
 .DS_Store
 npm-debug.log*
+public/video

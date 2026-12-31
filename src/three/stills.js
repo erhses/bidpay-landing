@@ -2,7 +2,8 @@
    site: research/tools renders these once and saves them to public/img (see README, "3D notes").
    Every still uses the same camera direction and light, and is framed by its own outline so it fills the same
    share of the plate whatever its shape. */
-import { T, cards, coins, headphones, medals, pieces, setFont, setup, shadow } from './kit.js';
+import { T, C, DARK, DAY, DAY_EXPOSURE, DAY_GLOW, ORANGE, cards, coins, headphones, medals, pieces, setFont, setup, shadow } from './kit.js';
+import { GOODS, good } from './goods.js';
 
 /* name -> [build, turn about y, share of the frame to fill (default .74)] */
 const SUBJECTS = {
@@ -15,6 +16,8 @@ const SUBJECTS = {
   save: [() => coins(), -.5],
   tiers: [() => medals(), -.3],
 };
+/* the business types on the merchant form */
+GOODS.forEach(id => { SUBJECTS['goods-' + id] = [() => good(id), -.5, .86]; });
 export const NAMES = Object.keys(SUBJECTS);
 
 export function still(canvas, name, opt) {
@@ -23,6 +26,8 @@ export function still(canvas, name, opt) {
   const subject = SUBJECTS[name]; if (!subject) throw new Error('no still called ' + name);
   const { renderer, scene, camera } = setup(canvas, { keep: true });
   const obj = subject[0](opt); obj.rotation.y = subject[1]; scene.add(obj);
+  /* the goods wear the daylight tones of the shop they are picked for */
+  if (name.startsWith('goods-')) { renderer.toneMappingExposure = DAY_EXPOSURE; obj.traverse(({ material: m }) => { if (!m || !m.isMeshPhysicalMaterial || m.userData.day) return; m.userData.day = true; const tone = [ORANGE, DARK].find(h => m.color.getHex() === C(h).getHex()); if (tone) m.color.copy(C(DAY[tone])); if (tone === ORANGE) { m.emissive = C(0xf06a14); m.emissiveIntensity = DAY_GLOW; } }); }
   const box = new T.Box3().setFromObject(obj), sphere = box.getBoundingSphere(new T.Sphere()), size = box.getSize(new T.Vector3());
   const floor = shadow(Math.max(size.x, size.z) * 1.35, Math.max(size.x, size.z) * .7, .22); floor.position.set(sphere.center.x, box.min.y + .002, sphere.center.z + .1); scene.add(floor);
   const r = canvas.getBoundingClientRect(); renderer.setPixelRatio(1); renderer.setSize(r.width, r.height, false);

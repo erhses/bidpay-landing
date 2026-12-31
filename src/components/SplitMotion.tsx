@@ -174,8 +174,21 @@ export default function SplitMotion() {
     document.addEventListener('visibilitychange', schedule);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
-    fit();
-    if (document.fonts) document.fonts.ready.then(fit);
+    /* Opening a link such as /#tatah: the browser heads for the section before fit() makes this one taller, and stops
+       short of it. Go there again once the height is known, unless the visitor is already moving, came back or reloaded. */
+    const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    let aim = location.hash.length > 1 && entry?.type === 'navigate';
+    const letGo = () => {
+      aim = false;
+    };
+    const moves = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    moves.forEach((m) => window.addEventListener(m, letGo, { passive: true }));
+    const settle = () => {
+      fit();
+      if (aim) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    };
+    settle();
+    if (document.fonts) document.fonts.ready.then(settle).then(letGo);
 
     return () => {
       window.clearTimeout(timer);
@@ -187,6 +200,8 @@ export default function SplitMotion() {
       document.removeEventListener('visibilitychange', schedule);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
+      moves.forEach((m) => window.removeEventListener(m, letGo));
+      letGo();
       phone.style.zoom = '';
       root.style.top = '';
       track.style.height = '';

@@ -3,9 +3,9 @@ import SectionHead from './SectionHead';
 
 export default function Faq() {
   return (
-    <section className="sec alt" id="asuult">
+    <section className="sec" id="asuult">
       <div className="wrap">
-        <SectionHead step={4} name={faq.name} title={faq.title} />
+        <SectionHead step={5} name={faq.name} title={faq.title} />
         <div className="faq">
           {faq.items.map((item) => (
             <details data-rv="" key={item.q}>

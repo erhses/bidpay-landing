@@ -1,11 +1,12 @@
 import { footer } from '@/content/site';
 
-export default function Footer() {
+/** `base="/"` on pages without the landing sections, so the section links lead back to them. */
+export default function Footer({ base = '' }: { base?: '' | '/' }) {
   return (
     <footer>
       <div className="wrap">
         <div>
-          <a className="logo" href="#top">
+          <a className="logo" href={base || '#top'}>
             <img src="/img/icon.webp" alt="" width={32} height={32} />
             BID Pay
           </a>
@@ -19,7 +20,7 @@ export default function Footer() {
                   {link.label}
                 </a>
               ) : (
-                <a href={link.href}>{link.label}</a>
+                <a href={link.href.startsWith('#') ? base + link.href : link.href}>{link.label}</a>
               )}
             </li>
           ))}

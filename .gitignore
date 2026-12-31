@@ -20,3 +20,6 @@ npm-debug.log*
 
 # image saved by `make save` for copying to the server
 /*.tar
+
+# how-to videos: kept on the server and copied there with `make videos`
+/public/video/

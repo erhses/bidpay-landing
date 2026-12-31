@@ -11,15 +11,15 @@ export function Lines({ of }: { of: string[] }) {
 }
 
 /**
- * Section heading. The marker is the app's own four-part payment bar; `step` says how many parts are filled,
- * so the four sections read as one, two, three and four of four.
+ * Section heading. The marker is the app's own payment bar, one part per section; `step` says how many parts
+ * are filled, so the five sections read as one of five, two of five, and so on.
  */
-export default function SectionHead({ step, name, title, lede }: { step: 1 | 2 | 3 | 4; name: string; title: string[]; lede?: string }) {
+export default function SectionHead({ step, name, title, lede }: { step: 1 | 2 | 3 | 4 | 5; name: string; title: string[]; lede?: string }) {
   return (
     <div className="head" data-rv="">
       <span className="part">
         <i className="b4" aria-hidden="true">
-          {[1, 2, 3, 4].map((n) => (
+          {[1, 2, 3, 4, 5].map((n) => (
             <b key={n} className={n <= step ? 'on' : undefined} />
           ))}
         </i>

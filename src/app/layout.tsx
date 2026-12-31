@@ -35,7 +35,7 @@ const sceneGate = `(function(){try{if(!matchMedia('(prefers-reduced-motion: redu
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="mn" className={`${head.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="mn" data-scroll-behavior="smooth" className={`${head.variable} ${body.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: sceneGate }} />
       </head>
