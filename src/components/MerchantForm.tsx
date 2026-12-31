@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
-import { type Field, type FieldName, type LegalType, formShown, merchantFields, merchantForm as copy } from '@/content/merchant';
+import { type Field, type FieldName, type LegalType, merchantFields, merchantForm as copy } from '@/content/merchant';
 import { cls } from '@/lib/format';
 import type { ShopState } from '@/three/shop3d';
 
@@ -59,17 +59,6 @@ export default function MerchantForm({ onShop }: { onShop: (next: Partial<ShopSt
     if (status === 'done') el.closest('section')?.scrollIntoView();
     else if (el.getBoundingClientRect().top < parseFloat(getComputedStyle(el).scrollMarginTop) - 1) el.scrollIntoView();
   }, [step, status]);
-
-  if (!formShown) {
-    return (
-      <div className="mcard mclosed">
-        <p>{copy.fallback.text}</p>
-        <a className="btn fill" href={copy.fallback.href} target="_blank" rel="noopener">
-          {copy.fallback.button}
-        </a>
-      </div>
-    );
-  }
 
   const fields = step === 0 ? [] : merchantFields[type][step - 1];
   const go = (to: number) => {
@@ -151,7 +140,7 @@ export default function MerchantForm({ onShop }: { onShop: (next: Partial<ShopSt
         <Link className="btn line" href="/">
           {copy.done.home}
         </Link>
-        {!copy.ready ? <small>{copy.done.preview}</small> : null}
+        {copy.ready ? null : <small>{copy.done.preview}</small>}
       </div>
     );
   }

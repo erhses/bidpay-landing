@@ -431,9 +431,8 @@ html[data-3d] .mstage .poster { opacity: 0; animation: unhide 0s linear 5s forwa
 .mact { margin-top: 32px; display: flex; gap: 10px }
 .mact .btn { border: 0; cursor: pointer; min-height: 54px } .mact .btn.line { background: none; box-shadow: inset 0 0 0 1px #c9c6bd }
 .mact .btn.fill { margin-left: auto; min-width: 200px; text-align: center } .mact .btn:disabled { opacity: .6; cursor: default }
-.mdone { display: grid; justify-items: center; align-content: center; text-align: center; min-height: 440px } .mdone p, .mclosed p { margin: 12px 0 28px; color: var(--mute); font-size: 18px; max-width: 24em }
+.mdone { display: grid; justify-items: center; align-content: center; text-align: center; min-height: 440px } .mdone p { margin: 12px 0 28px; color: var(--mute); font-size: 18px; max-width: 24em }
 .mdone h3 { margin-top: 24px } .mdone small { margin-top: 26px; font-size: 14px; color: var(--mute) }
-.mclosed p { margin-top: 0 }
 
 /* closing: light; on a computer the QR code is the thing to look at */
 .get { padding-block: clamp(56px, 7.5vw, 112px) }

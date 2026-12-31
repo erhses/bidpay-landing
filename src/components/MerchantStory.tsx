@@ -1,7 +1,7 @@
 'use client';
 
 import { type PointerEvent, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
-import { formShown, merchant } from '@/content/merchant';
+import { merchant } from '@/content/merchant';
 import { cls } from '@/lib/format';
 import type { ShopApi, ShopState } from '@/three/shop3d';
 import MerchantForm from './MerchantForm';
@@ -25,7 +25,7 @@ export default function MerchantStory({ qr, children }: { qr: string[]; children
   /** Everything the shop has been told, so that it catches up if the scene loads late. */
   const told = useRef<Partial<ShopState>>({});
   /** What the form has said, which applies only while the form is on screen. */
-  const answers = useRef<Partial<ShopState>>({ floors: 2, lights: formShown ? 0 : 3 });
+  const answers = useRef<Partial<ShopState>>({ floors: 2, lights: 0 });
   const [live, setLive] = useState(false);
   const [night, setNight] = useState(false);
   const atForm = useRef(false);
@@ -167,9 +167,9 @@ export default function MerchantStory({ qr, children }: { qr: string[]; children
           <h2>
             <Lines of={[...start.title]} />
           </h2>
-          <p>{formShown ? start.lede : start.after}</p>
+          <p>{start.lede}</p>
           <MerchantForm onShop={onShop} />
-          {formShown ? <small>{start.after}</small> : null}
+          <small>{start.after}</small>
         </section>
       </div>
     </div>

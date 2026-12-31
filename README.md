@@ -103,8 +103,8 @@ Eleven short videos show how to do things in the app. The landing page shows the
 `/merchant` is for shops that want to take BID Pay, and the band before the download section leads to it. All its
 wording and fields are in `src/content/merchant.ts`; the form is `src/components/MerchantForm.tsx`.
 
-- **The form is a design for now.** It sends nothing. While `merchantForm.ready` is `false`, the live site shows a link
-  to the team's Google Form in its place; `npm run dev` shows the whole form, including the thank-you screen.
+- **The form sends nothing yet.** While `merchantForm.ready` is `false`, a small note on its last screen says so. That
+  is fine on the Vercel test site; connect it before deploying to bidpay.mn, or real requests are lost.
 - The fields follow the Google Form and line up with `shop_merchants` in admin-back. To connect it: replace `send()` in
   `MerchantForm.tsx` with the real request, then set `ready` to `true`.
 - **The shop is live 3D and reacts.** `MerchantStory.tsx` keeps it on screen while the words scroll past and tells it

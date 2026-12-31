@@ -44,16 +44,8 @@ export const merchant = {
  * (legal_type ORG or PERSON, name, register_no, phone, address, email).
  */
 export const merchantForm = {
-  /**
-   * False until the backend can take requests. While it is false the live site shows a link to the Google Form
-   * instead, so nobody fills in a form that goes nowhere. In development the form always shows, and sends nothing.
-   */
+  /** False until the backend can take requests: the form sends nothing, and its last screen says so. */
   ready: false,
-  fallback: {
-    text: 'Хүсэлтийг одоогоор Google маягтаар хүлээн авч байна.',
-    button: 'Маягт нээх',
-    href: 'https://docs.google.com/forms/d/e/1FAIpQLSeZ9semudye78NZ0f7SBJBY4tUDcjCueNLDnyiRWZ-l4Ko1Lg/viewform',
-  },
 
   /** `text` is what the form says under the title; `says` replaces it once the shop has reacted to an answer. */
   steps: [
@@ -115,13 +107,10 @@ export const merchantForm = {
     title: 'Хүсэлт тань ирлээ',
     text: (phone: string) => `Хамтын ажиллагааны баг ${phone} дугаараар тантай холбогдоно.`,
     home: 'Нүүр хуудас',
-    /** Development only. */
+    /** Shown while `ready` is false. */
     preview: 'Загвар: энэ хүсэлт хаашаа ч илгээгдээгүй.',
   },
 };
-
-/** Whether the form itself is shown, or the link to the Google Form in its place. */
-export const formShown: boolean = merchantForm.ready || process.env.NODE_ENV === 'development';
 
 export type LegalType = 'ORG' | 'PERSON';
 export type FieldName = 'name' | 'register' | 'branches' | 'address' | 'contact' | 'position' | 'phone' | 'email';
